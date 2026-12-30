@@ -4,6 +4,25 @@ All notable changes to this project. Versions follow [semver](https://semver.org
 patch changes a color, a minor adds a format or a language, a major changes what a role
 means.
 
+## Unreleased
+
+### Changed
+
+- **AlxPro Dark and AlxPro Light have new colors**, four of them with one job each: purple for
+  the language's own words, blue for what has a name you call or build with (functions, types,
+  tags, shell commands, JSON and YAML keys), teal for values, amber for props. Variables and
+  properties are plain text, operators and punctuation gray. Red and green mark errors and
+  changes, never code. The terminals and the npm package change with them.
+- The line of the block the cursor is in is blue, like the box around its two braces, instead
+  of a gray close to every other line's. The same goes for `editor.guides.bracketPairs`.
+
+### Added
+
+- **AlxPro Dark Classic and AlxPro Light Classic**: the themes exactly as they were in 1.x, in
+  VS Code and for every terminal. In the npm package they're `classic.dark` and `classic.light`.
+- The npm package has a `binding` role and `--alxpro-syntax-binding`, for `const` names and the
+  object before a dot, and `--alxpro-ui-guide`, for the line of the current block.
+
 ## 1.3.1 — 2026-11-13
 
 ### Changed

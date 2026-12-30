@@ -26,14 +26,16 @@
 
 ![AlxPro Dark and AlxPro Light, side by side, on a React component](images/hero.png)
 
-- **Pure black and pure white backgrounds**, with white or black text, and a few accents
-  that mean one thing each: pink keywords, green strings, blue values and types, purple
-  functions and properties, and amber kept for props, where they're passed and where they're
-  received.
+- **Pure black and pure white backgrounds**, with white or black text, and four colors with
+  one job each: purple for the language's own words, blue for what has a name you call or
+  build with, teal for values, and amber for props, where they're passed and where they're
+  received. Operators and punctuation are gray; red and green only mark errors and changes.
 - **Made for the web stack**: TSX, TypeScript, CSS and Tailwind, HTML, JSON, YAML,
   Markdown, MDX, shell, Vue and Svelte, tested on real files in [`samples/`](samples/).
-- **Shell commands read at a glance**: the program is purple, everything it's given is
-  green, and each `&&` or `|` starts over.
+- **Shell commands read at a glance**: the program is blue, everything it's given is
+  plain, and each `&&` or `|` starts over.
+- **You can see which block you're in**: the line from its opening brace to its closing one
+  turns blue, like the box around the two braces.
 - **Readable everywhere**: every syntax and terminal text color is at least 4.5:1 (WCAG AA)
   against its background, checked in CI.
 - **The same colors in your terminal**: Terminal.app, iTerm2, Ghostty, Warp, Windows
@@ -42,8 +44,7 @@
   bar, so nothing falls back to VS Code's blue and purple.
 - **Code blocks in the Markdown preview** use the palette too, while AlxPro is your theme.
   The preview colors code with highlight.js, which tells fewer things apart than the
-  editor: a CSS unit takes its number's blue, a JSX component is green like an HTML tag,
-  and in shell blocks only built-in commands like `cd` are colored.
+  editor: in shell blocks, for example, only built-in commands like `cd` are colored.
 - **Your site can match your editor**: the [npm package](#on-the-web) carries the same
   themes for Shiki, terminal colors for xterm.js, and every color as a CSS variable.
 
@@ -65,8 +66,9 @@ font, and match your terminal. Reopen it any time with **Welcome: Open Walkthrou
 
 ![The ALXPRO THEME banner, shown by the VS Code walkthrough and by install.sh](images/welcome.png)
 
-Or run **Preferences: Color Theme** and pick **AlxPro Dark** or **AlxPro Light**. To follow
-the system's appearance:
+Or run **Preferences: Color Theme** and pick **AlxPro Dark** or **AlxPro Light**. The colors
+of version 1 are in the same list, as **AlxPro Dark Classic** and **AlxPro Light Classic**.
+To follow the system's appearance:
 
 ```jsonc
 // settings.json
@@ -123,33 +125,36 @@ Every theme is in [`themes/`](themes/), and also zipped on the
 | Kitty | [`kitty/`](themes/kitty/) | Copy the file to `~/.config/kitty/` and add `include alxpro-dark.conf` to `kitty.conf`. |
 | WezTerm | [`wezterm/`](themes/wezterm/) | Copy the file to `~/.config/wezterm/colors/` and set `config.color_scheme = "AlxPro Dark"`. |
 
-VS Code's integrated terminal uses the same colors without any setup.
+VS Code's integrated terminal uses the same colors without any setup. The Classic pair is in
+the same folders, to copy by hand.
 
 #### Command colors in your shell
 
 A terminal theme sets the 16 colors. What your shell does with them while you type is your
-shell's choice. To get the purple command and green arguments in the terminal too:
+shell's choice. To get the blue command, plain arguments and teal strings in the terminal too:
 
 **zsh**, with [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting),
 after it's loaded in `~/.zshrc`:
 
 ```zsh
 for style in command builtin alias function precommand hashed-command arg0; do
-  ZSH_HIGHLIGHT_STYLES[$style]='fg=magenta'
+  ZSH_HIGHLIGHT_STYLES[$style]='fg=blue'
 done
-for style in default path globbing single-hyphen-option double-hyphen-option \
-  single-quoted-argument double-quoted-argument dollar-quoted-argument; do
-  ZSH_HIGHLIGHT_STYLES[$style]='fg=green'
+for style in default path globbing single-hyphen-option double-hyphen-option; do
+  ZSH_HIGHLIGHT_STYLES[$style]='none'
+done
+for style in single-quoted-argument double-quoted-argument dollar-quoted-argument; do
+  ZSH_HIGHLIGHT_STYLES[$style]='fg=cyan'
 done
 ```
 
 **fish**:
 
 ```fish
-set -U fish_color_command magenta
-set -U fish_color_param green
-set -U fish_color_option green
-set -U fish_color_quote green
+set -U fish_color_command blue
+set -U fish_color_param normal
+set -U fish_color_option normal
+set -U fish_color_quote cyan
 ```
 
 ![Commands, the 16 colors and a test run, in AlxPro Dark and AlxPro Light terminals](images/terminal.png)
@@ -175,28 +180,31 @@ and so its colors, in every theme:
   understood, and the CSS after them loses its colors.
 - **PostCSS Language Support**: don't use it. It replaces VS Code's CSS grammar, in `.scss`
   files too, with one that reads property names (`display`, `gap`) and the variables in
-  `@theme` as HTML tags, so they're green instead of blue.
+  `@theme` as HTML tags, so they're blue instead of plain.
 - **YAML** by Red Hat, and **GitHub Actions** in workflow files: their grammars read a key
-  that is also a YAML 1.1 boolean, like a workflow's `on:`, as a boolean, so it's blue
-  instead of pink like every other key. Nothing else changes, so keep them if you use them.
+  that is also a YAML 1.1 boolean, like a workflow's `on:`, as a boolean, so it's teal
+  instead of blue like every other key. Nothing else changes, so keep them if you use them.
 
 Semantic highlighting is off on purpose, so VS Code colors code exactly as
 [Shiki](https://shiki.style) does on the web. Bracket pair colorization is themed to match
-the punctuation, so brackets stay plain unless one is unmatched.
+the punctuation, so brackets stay gray unless one is unmatched. The blue line of the block
+you're in needs no setting; with `"editor.guides.bracketPairs": true` it also runs along the
+top and bottom of the block.
 
 ## The palette
 
 | Role | Dark | Light |
 | --- | --- | --- |
 | Background | `#000000` | `#FFFFFF` |
-| Text, punctuation, parameters | `#FFFFFF` | `#000000` |
-| Comments | `#A0A0A0` | `#666666` |
-| Keywords, operators, JSON keys, `${…}`, CSS units | `#F6608F` | `#BD2864` |
-| Strings, HTML tags, shell arguments | `#62C073` | `#287A3A` |
-| Numbers, `const` names, objects (`event` in `event.preventDefault()`), types, interfaces, classes, components, CSS properties and `:root` variables, links | `#52A8FF` | `#0068D6` |
-| Functions, methods, properties, CSS classes and pseudo-classes, shell commands | `#BF7AF0` | `#781FBB` |
+| Text: variables, `const` names, properties, parameters, CSS properties, shell arguments | `#EDEDED` | `#171717` |
+| Punctuation and operators | `#A1A1A1` | `#666666` |
+| Comments | `#8F8F8F` | `#707070` |
+| The language's own words: keywords, `${…}`, escapes, CSS pseudo-classes | `#BF7AF0` | `#781FBB` |
+| What has a name you call or build with: functions, types, classes, components, tags, CSS selectors, shell commands, JSON and YAML keys, links | `#52A8FF` | `#0068D6` |
+| Values: strings, numbers, `true` and `null`, regular expressions, CSS units | `#0BC6B4` | `#08796E` |
 | Props: attributes in markup (`className=`, `href=`), and the props a component receives (`{ title, href }`) | `#F2A20D` | `#A35200` |
-| Deletions | `#FF6166` | `#CB2A2E` |
+| Additions | `#7FC08F` | `#35794A` |
+| Deletions and errors | `#EB7A7E` | `#BF4448` |
 
 ![Every color role, with its hex in AlxPro Dark and AlxPro Light](images/palette.png)
 
