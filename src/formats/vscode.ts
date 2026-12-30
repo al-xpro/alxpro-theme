@@ -15,6 +15,15 @@ type Rule = { scope: string[]; settings: { foreground?: string; fontStyle?: stri
 /** A color with an alpha, as VS Code writes it: `#RRGGBBAA`. */
 const alpha = (hex: Hex, aa: string) => `${hex.slice(0, 7)}${aa}`;
 
+/** The lines VS Code draws between a pair of brackets, the same at all six levels. */
+const pairGuides = (line: Hex, active: Hex) =>
+  Object.fromEntries(
+    [1, 2, 3, 4, 5, 6].flatMap((level) => [
+      [`editorBracketPairGuide.background${level}`, line],
+      [`editorBracketPairGuide.activeBackground${level}`, active],
+    ])
+  );
+
 export function vscodeTheme(p: Palette) {
   const { syntax: s, terminal: t, ui: u } = p;
   const rule = (role: keyof Syntax, scope: string[], fontStyle?: string): Rule => ({
@@ -364,7 +373,10 @@ export function vscodeTheme(p: Palette) {
       "editorLineNumber.activeForeground": u.strong,
       "editorLineNumber.dimmedForeground": u.faint,
       "editorIndentGuide.background1": u.border,
-      "editorIndentGuide.activeBackground1": u.borderStrong,
+      /* The active line is the blue of the box around the two braces, so all three
+         read as one block. The second set is for `editor.guides.bracketPairs`. */
+      "editorIndentGuide.activeBackground1": u.guide ?? u.borderStrong,
+      ...(u.guide ? pairGuides(u.border, u.guide) : {}),
       "editorWhitespace.foreground": u.borderStrong,
       "editorRuler.foreground": u.border,
       "editorBracketMatch.background": alpha(u.accent, "26"),
@@ -527,7 +539,7 @@ export function vscodeTheme(p: Palette) {
         // Python calls, `re.compile(…)` and `Vital(…)` alike.
         "meta.function-call.generic",
       ]),
-      /* Components in JSX are types, not tags: `<Button>` is blue, `<button>` green. */
+      /* Components in JSX are types, not tags. It shows in Classic: `<Button>` is blue, `<button>` green. */
       rule("type", [
         "entity.name.type",
         "entity.name.class",

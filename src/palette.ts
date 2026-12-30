@@ -120,6 +120,8 @@ export type Ui = {
   buttonHover: Hex;
   secondary: Hex;
   secondaryHover: Hex;
+  /** The line of the block the cursor is in, from its opening brace to its closing one. Left out in Classic, which keeps 1.x's gray. */
+  guide?: Hex;
   lineHighlight: Hex;
   selection: Hex;
   findMatch: Hex;
@@ -214,6 +216,7 @@ export const dark: Palette = {
     buttonHover: "#FFFFFFCC",
     secondary: "#1F1F1F",
     secondaryHover: "#2E2E2E",
+    guide: "#52A8FF",
     lineHighlight: "#1A1A1A",
     selection: "#FFFFFF2E",
     findMatch: "#F2A20D66",
@@ -298,6 +301,7 @@ export const light: Palette = {
     buttonHover: "#000000CC",
     secondary: "#EBEBEB",
     secondaryHover: "#E0E0E0",
+    guide: "#0068D6",
     lineHighlight: "#F5F5F5",
     selection: "#00000021",
     findMatch: "#A3520040",
