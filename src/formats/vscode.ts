@@ -1,4 +1,4 @@
-import type { Hex, Palette } from "../palette.ts";
+import type { Hex, Palette, Syntax } from "../palette.ts";
 
 /*
  * A palette as a VS Code color theme. Shiki reads the same file, so it is
@@ -17,9 +17,9 @@ const alpha = (hex: Hex, aa: string) => `${hex.slice(0, 7)}${aa}`;
 
 export function vscodeTheme(p: Palette) {
   const { syntax: s, terminal: t, ui: u } = p;
-  const rule = (color: string, scope: string[], fontStyle?: string): Rule => ({
+  const rule = (role: keyof Syntax, scope: string[], fontStyle?: string): Rule => ({
     scope,
-    settings: { foreground: color, ...(fontStyle ? { fontStyle } : {}) },
+    settings: { foreground: s[role], ...(fontStyle ? { fontStyle } : {}) },
   });
 
   const ansiNames = ["Black", "Red", "Green", "Yellow", "Blue", "Magenta", "Cyan", "White"];
@@ -164,7 +164,7 @@ export function vscodeTheme(p: Palette) {
       "tab.hoverBackground": u.hover,
       "tab.hoverForeground": u.text,
       "tab.border": u.border,
-      "tab.activeModifiedBorder": u.warning,
+      "tab.activeModifiedBorder": u.modified,
       "tab.lastPinnedBorder": u.borderStrong,
       "breadcrumb.background": u.background,
       "breadcrumb.foreground": u.subtle,
@@ -352,7 +352,7 @@ export function vscodeTheme(p: Palette) {
       "editor.wordHighlightBackground": alpha(u.accent, "1A"),
       "editor.wordHighlightStrongBackground": alpha(u.accent, "26"),
       "editor.findMatchBackground": u.findMatch,
-      "editor.findMatchBorder": u.warning,
+      "editor.findMatchBorder": u.findBorder,
       "editor.findMatchHighlightBackground": u.findMatchOther,
       "editor.findRangeHighlightBackground": alpha(u.accent, "14"),
       "editor.rangeHighlightBackground": alpha(u.accent, "14"),
@@ -397,7 +397,7 @@ export function vscodeTheme(p: Palette) {
       "editorOverviewRuler.addedForeground": u.added,
       "editorOverviewRuler.modifiedForeground": u.modified,
       "editorOverviewRuler.deletedForeground": u.deleted,
-      "editorOverviewRuler.findMatchForeground": alpha(u.warning, "99"),
+      "editorOverviewRuler.findMatchForeground": alpha(u.findBorder, "99"),
       "editorGutter.background": u.background,
       "editorGutter.addedBackground": u.added,
       "editorGutter.modifiedBackground": u.modified,
@@ -409,7 +409,7 @@ export function vscodeTheme(p: Palette) {
       "editorStickyScrollHover.background": u.hover,
       "minimap.background": u.background,
       "minimap.selectionHighlight": alpha(u.accent, "80"),
-      "minimap.findMatchHighlight": u.warning,
+      "minimap.findMatchHighlight": u.findBorder,
       "minimap.errorHighlight": u.error,
       "minimap.warningHighlight": u.warning,
       "minimapGutter.addedBackground": u.added,
@@ -453,10 +453,10 @@ export function vscodeTheme(p: Palette) {
       ...ansi,
     },
     tokenColors: [
-      rule(s.foreground, ["source", "text", "variable", "variable.other", "meta.embedded"]),
-      rule(s.comment, ["comment", "punctuation.definition.comment", "string.comment"], "italic"),
+      rule("foreground", ["source", "text", "variable", "variable.other", "meta.embedded"]),
+      rule("comment", ["comment", "punctuation.definition.comment", "string.comment"], "italic"),
       /* Tag brackets and JSX's `{}` fall in here too: the name is colored, the brackets are not. */
-      rule(s.punctuation, [
+      rule("punctuation", [
         "punctuation",
         "meta.brace",
         "punctuation.separator",
@@ -469,7 +469,7 @@ export function vscodeTheme(p: Palette) {
         "keyword.operator.access.dot",
         "keyword.operator.namespace",
       ]),
-      rule(s.keyword, [
+      rule("keyword", [
         "keyword",
         "storage",
         "storage.type",
@@ -482,7 +482,7 @@ export function vscodeTheme(p: Palette) {
         // The `@` of `@media`, `@import`, `@layer`.
         "punctuation.definition.keyword",
       ]),
-      rule(s.operator, [
+      rule("operator", [
         "keyword.operator",
         "keyword.operator.assignment",
         "keyword.operator.arithmetic",
@@ -497,27 +497,26 @@ export function vscodeTheme(p: Palette) {
         "punctuation.separator.statement.or",
       ]),
       // A string's quotes are part of the string, not punctuation.
-      rule(s.string, ["string", "string.quoted", "string.template", "punctuation.definition.string"]),
-      rule(s.escape, ["constant.character.escape", "punctuation.definition.template-expression"]),
-      rule(s.regex, ["string.regexp", "constant.other.character-class.regexp"]),
-      /* Values, and the names that hold them: a `const` where it's declared,
-         and an object whose members are read — `event` in
-         `event.preventDefault()`, `console` in `console.log()`. */
-      rule(s.constant, [
+      rule("string", ["string", "string.quoted", "string.template", "punctuation.definition.string"]),
+      rule("escape", ["constant.character.escape", "punctuation.definition.template-expression"]),
+      rule("regex", ["string.regexp", "constant.other.character-class.regexp"]),
+      rule("constant", [
         "constant",
         "constant.numeric",
         "constant.language",
         "constant.other",
         "support.constant",
         "variable.other.enummember",
-        "variable.other.constant",
-        "variable.other.object",
         // A hex color's `#`, with its digits.
         "punctuation.definition.constant.css",
         "meta.diff.range",
         "punctuation.definition.range.diff",
       ]),
-      rule(s.function, [
+      /* The names that hold values: a `const` where it's declared, and an object
+         whose members are read — `event` in `event.preventDefault()`, `console`
+         in `console.log()`. */
+      rule("binding", ["variable.other.constant", "variable.other.object"]),
+      rule("function", [
         "entity.name.function",
         "support.function",
         "meta.function-call entity.name.function",
@@ -529,7 +528,7 @@ export function vscodeTheme(p: Palette) {
         "meta.function-call.generic",
       ]),
       /* Components in JSX are types, not tags: `<Button>` is blue, `<button>` green. */
-      rule(s.type, [
+      rule("type", [
         "entity.name.type",
         "entity.name.class",
         "entity.other.inherited-class",
@@ -553,7 +552,7 @@ export function vscodeTheme(p: Palette) {
       /* A property is the same color wherever it's written and wherever it's
          read: the key in `{ style: … }`, the member in an interface, `.checked`
          in `e.target.checked`. */
-      rule(s.property, [
+      rule("property", [
         "variable.other.property",
         "variable.other.object.property",
         "variable.other.constant.property",
@@ -561,26 +560,26 @@ export function vscodeTheme(p: Palette) {
         "meta.object-literal.key",
         "support.variable.property",
       ]),
-      rule(s.key, [
+      rule("key", [
         "support.type.property-name.json",
         "punctuation.support.type.property-name",
         "entity.name.tag.yaml",
       ]),
-      rule(s.parameter, ["variable.parameter", "meta.parameters variable"], "italic"),
-      rule(s.tag, ["entity.name.tag", "entity.name.tag.css"]),
+      rule("parameter", ["variable.parameter", "meta.parameters variable"], "italic"),
+      rule("tag", ["entity.name.tag", "entity.name.tag.css"]),
       /* Props: where they're passed, as attributes in JSX and HTML, and where
          they're received, as the names unpacked in a component's parameters. */
-      rule(s.attribute, ["entity.other.attribute-name", "entity.other.attribute-name.jsx"]),
-      rule(s.attribute, ["meta.parameter.object-binding-pattern variable.parameter"], "italic"),
+      rule("attribute", ["entity.other.attribute-name", "entity.other.attribute-name.jsx"]),
+      rule("attribute", ["meta.parameter.object-binding-pattern variable.parameter"], "italic"),
 
       /* CSS. */
-      rule(s.selector, [
+      rule("selector", [
         "entity.other.attribute-name.class.css",
         "entity.other.attribute-name.class punctuation.definition.entity",
         "entity.other.attribute-name.id.css",
         "entity.other.attribute-name.id punctuation.definition.entity",
       ]),
-      rule(s.pseudo, [
+      rule("pseudo", [
         "entity.other.attribute-name.pseudo-class",
         "entity.other.attribute-name.pseudo-class punctuation.definition.entity",
         "entity.other.attribute-name.pseudo-element",
@@ -588,7 +587,7 @@ export function vscodeTheme(p: Palette) {
       ]),
       /* Custom properties: `variable.css` in VS Code's grammar and Shiki's,
          `variable.prop.css` in the PostCSS extension's, which replaces it. */
-      rule(s.styleProperty, [
+      rule("styleProperty", [
         "support.type.property-name.css",
         "support.type.vendored.property-name",
         "meta.property-value.css",
@@ -601,20 +600,20 @@ export function vscodeTheme(p: Palette) {
       /* Tailwind's `@theme` declares design tokens rather than styles, so its
          variables stay plain: the first scope is the Tailwind extension's
          grammar, the second VS Code's in a file set to Tailwind CSS. */
-      rule(s.foreground, ["meta.at-rule.theme.body.tailwind variable.css", "meta.at-rule.body.css variable.css"]),
+      rule("foreground", ["meta.at-rule.theme.body.tailwind variable.css", "meta.at-rule.body.css variable.css"]),
       /* Some grammars never close an at-rule they don't know, so a `:root`
          after `@theme` lands inside it; a declaration block is never `@theme`. */
-      rule(s.styleProperty, ["meta.property-list.css variable.css"]),
-      rule(s.unit, ["keyword.other.unit"]),
+      rule("styleProperty", ["meta.property-list.css variable.css"]),
+      rule("unit", ["keyword.other.unit"]),
 
       /* Shell: the program, then everything it's given. Pipes, `&&` and
          redirections stay operators, so each command in a chain starts over. */
-      rule(s.command, [
+      rule("command", [
         "entity.name.command",
         "entity.name.function.call.shell",
         "support.function.builtin.shell",
       ]),
-      rule(s.argument, [
+      rule("argument", [
         "string.unquoted.argument.shell",
         "string.unquoted.argument constant.other.option",
         "constant.other.option.dash.shell",
@@ -624,13 +623,13 @@ export function vscodeTheme(p: Palette) {
         "meta.argument.shell punctuation.definition.variable.shell",
       ]),
 
-      rule(s.inserted, [
+      rule("inserted", [
         "markup.inserted",
         "meta.diff.header.to-file",
         "punctuation.definition.inserted",
         "punctuation.definition.to-file",
       ]),
-      rule(s.deleted, [
+      rule("deleted", [
         "markup.deleted",
         "meta.diff.header.from-file",
         "punctuation.definition.deleted",
@@ -641,19 +640,19 @@ export function vscodeTheme(p: Palette) {
       /* Markdown: the marks that format text inline take their own color;
          the ones that build the page — headings, lists, quotes, fences —
          don't. */
-      rule(s.heading, ["markup.heading", "entity.name.section"], "bold"),
+      rule("heading", ["markup.heading", "entity.name.section"], "bold"),
       // Inline code reads as text; only its backticks are marked.
-      rule(s.foreground, ["markup.inline.raw"]),
-      rule(s.link, ["markup.underline.link", "string.other.link"], "underline"),
-      rule(s.heading, ["punctuation.definition.heading.markdown"], "bold"),
-      rule(s.punctuation, [
+      rule("foreground", ["markup.inline.raw"]),
+      rule("link", ["markup.underline.link", "string.other.link"], "underline"),
+      rule("heading", ["punctuation.definition.heading.markdown"], "bold"),
+      rule("punctuation", [
         "punctuation.definition.list.begin.markdown",
         "punctuation.definition.quote.begin.markdown",
         "punctuation.definition.markdown",
         "fenced_code.block.language",
         "meta.separator.markdown",
       ]),
-      rule(s.markup, [
+      rule("markup", [
         "punctuation.definition.bold.markdown",
         "punctuation.definition.italic.markdown",
         "punctuation.definition.strikethrough.markdown",

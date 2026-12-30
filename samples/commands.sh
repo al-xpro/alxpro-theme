@@ -1,5 +1,5 @@
-# Commands as they appear in docs and READMEs: the program is purple,
-# everything it's given is green, and each `&&` or `|` starts a new command.
+# Commands as they appear in docs and READMEs: the program is blue,
+# everything it's given is plain, and each `&&` or `|` starts a new command.
 cd ~/acme && git pull --rebase && pnpm install
 pnpm dlx shadcn@latest add button card
 npx create-next-app@latest my-app --ts --tailwind --app

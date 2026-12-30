@@ -20,26 +20,26 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.1803921569</real>
+		<real>0.2823529412</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.1647058824</real>
+		<real>0.2666666667</real>
 		<key>Red Component</key>
-		<real>0.7960784314</real>
+		<real>0.7490196078</real>
 	</dict>
 	<key>Ansi 10 Color</key>
 	<dict>
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.262745098</real>
+		<real>0.3215686275</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.5176470588</real>
+		<real>0.5058823529</real>
 		<key>Red Component</key>
-		<real>0.2078431373</real>
+		<real>0.2352941176</real>
 	</dict>
 	<key>Ansi 11 Color</key>
 	<dict>
@@ -111,13 +111,13 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.2274509804</real>
+		<real>0.2901960784</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.4784313725</real>
+		<real>0.4745098039</real>
 		<key>Red Component</key>
-		<real>0.1568627451</real>
+		<real>0.2078431373</real>
 	</dict>
 	<key>Ansi 3 Color</key>
 	<dict>
@@ -202,13 +202,13 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.1843137255</real>
+		<real>0.2941176471</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.1607843137</real>
+		<real>0.2745098039</real>
 		<key>Red Component</key>
-		<real>0.8823529412</real>
+		<real>0.7843137255</real>
 	</dict>
 	<key>Background Color</key>
 	<dict>
@@ -332,11 +332,11 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.9764705882</real>
+		<real>0.8509803922</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.9098039216</real>
+		<real>0.8509803922</real>
 		<key>Red Component</key>
 		<real>0.8509803922</real>
 	</dict>

@@ -62,7 +62,7 @@ export function warp(p: Palette): [string, string] {
   const c = colors(p);
   const block = (list: string[]) => ANSI.map((name, i) => `    ${name}: "${list[i]}"`).join("\n");
   return [
-    `${p.slug.replace("-", "_")}.yaml`,
+    `${p.slug.replaceAll("-", "_")}.yaml`,
     [
       `name: ${p.name}`,
       `accent: "${lower(p.ui.accent)}"`,

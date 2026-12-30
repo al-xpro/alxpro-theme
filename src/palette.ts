@@ -6,8 +6,15 @@
  * here and every editor, terminal and language follows; never edit `themes/`
  * by hand, CI rejects a generated file that doesn't match this one.
  *
- * Backgrounds are pure black and pure white. The accents are Geist's, tuned
- * so every color that draws text keeps at least 4.5:1 against them.
+ * AlxPro Dark and AlxPro Light are black and white with the four colors of
+ * alxpro.com's services, and each has one job in code: purple for the language's
+ * own words, blue for what has a name you call or build with, teal for values,
+ * amber for props. Everything else is black, white or gray. A soft red and green
+ * mark errors and changes, never code. The Classic pair is the theme as it was
+ * in 1.x.
+ *
+ * Backgrounds are pure black and pure white, and every color that draws text
+ * keeps at least 4.5:1 against them.
  */
 
 export type Hex = `#${string}`;
@@ -30,8 +37,10 @@ export type Syntax = {
   escape: Hex;
   /** Regular expressions. */
   regex: Hex;
-  /** Numbers, `true`, `false`, `null`, enum members, `const` names, and the object in `event.preventDefault()`. */
+  /** Numbers, `true`, `false`, `null`, enum members. */
   constant: Hex;
+  /** `const` names where they're declared, and the object in `event.preventDefault()`. */
+  binding: Hex;
   /** Function and method names, at definition and call. */
   function: Hex;
   /** Types, interfaces, classes, constructors in `new X()`, and components in JSX. */
@@ -114,6 +123,8 @@ export type Ui = {
   lineHighlight: Hex;
   selection: Hex;
   findMatch: Hex;
+  /** The edge of the match the cursor is on. */
+  findBorder: Hex;
   findMatchOther: Hex;
   added: Hex;
   modified: Hex;
@@ -141,6 +152,174 @@ export const dark: Palette = {
   slug: "alxpro-dark",
   type: "dark",
   syntax: {
+    foreground: "#EDEDED",
+    comment: "#8F8F8F",
+    punctuation: "#A1A1A1",
+    keyword: "#BF7AF0",
+    operator: "#A1A1A1",
+    string: "#0BC6B4",
+    escape: "#BF7AF0",
+    regex: "#0BC6B4",
+    constant: "#0BC6B4",
+    binding: "#EDEDED",
+    function: "#52A8FF",
+    type: "#52A8FF",
+    property: "#EDEDED",
+    attribute: "#F2A20D",
+    key: "#52A8FF",
+    styleProperty: "#EDEDED",
+    unit: "#0BC6B4",
+    parameter: "#EDEDED",
+    tag: "#52A8FF",
+    selector: "#52A8FF",
+    pseudo: "#BF7AF0",
+    command: "#52A8FF",
+    argument: "#EDEDED",
+    inserted: "#7FC08F",
+    deleted: "#EB7A7E",
+    heading: "#FFFFFF",
+    markup: "#A1A1A1",
+    link: "#52A8FF",
+  },
+  terminal: {
+    background: "#000000",
+    foreground: "#EDEDED",
+    cursor: "#FFFFFF",
+    selection: "#FFFFFF33",
+    ansi: [
+      "#1F1F1F", "#EB7A7E", "#7FC08F", "#F2A20D", "#52A8FF", "#BF7AF0", "#0BC6B4", "#D4D4D4",
+      "#8F8F8F", "#F2A0A2", "#A3D5B0", "#FFC53D", "#8CC8FF", "#D6A6F7", "#4EDBCB", "#FFFFFF",
+    ],
+  },
+  ui: {
+    background: "#000000",
+    surface: "#0A0A0A",
+    block: "#0A0A0A",
+    field: "#0A0A0A",
+    code: "#2A2A2A",
+    header: "#000000",
+    hover: "#111111",
+    active: "#1F1F1F",
+    border: "#1F1F1F",
+    borderStrong: "#333333",
+    text: "#EDEDED",
+    strong: "#FFFFFF",
+    muted: "#A1A1A1",
+    subtle: "#8F8F8F",
+    faint: "#666666",
+    accent: "#52A8FF",
+    onAccent: "#000000",
+    button: "#FFFFFF",
+    onButton: "#000000",
+    buttonHover: "#FFFFFFCC",
+    secondary: "#1F1F1F",
+    secondaryHover: "#2E2E2E",
+    lineHighlight: "#1A1A1A",
+    selection: "#FFFFFF2E",
+    findMatch: "#F2A20D66",
+    findBorder: "#F2A20D",
+    findMatchOther: "#F2A20D33",
+    added: "#7FC08F",
+    modified: "#F2A20D",
+    deleted: "#EB7A7E",
+    renamed: "#0BC6B4",
+    conflict: "#BF7AF0",
+    error: "#EB7A7E",
+    warning: "#F2A20D",
+    info: "#52A8FF",
+    shadow: "#00000099",
+  },
+};
+
+export const light: Palette = {
+  name: "AlxPro Light",
+  slug: "alxpro-light",
+  type: "light",
+  syntax: {
+    foreground: "#171717",
+    comment: "#707070",
+    punctuation: "#666666",
+    keyword: "#781FBB",
+    operator: "#666666",
+    string: "#08796E",
+    escape: "#781FBB",
+    regex: "#08796E",
+    constant: "#08796E",
+    binding: "#171717",
+    function: "#0068D6",
+    type: "#0068D6",
+    property: "#171717",
+    attribute: "#A35200",
+    key: "#0068D6",
+    styleProperty: "#171717",
+    unit: "#08796E",
+    parameter: "#171717",
+    tag: "#0068D6",
+    selector: "#0068D6",
+    pseudo: "#781FBB",
+    command: "#0068D6",
+    argument: "#171717",
+    inserted: "#35794A",
+    deleted: "#BF4448",
+    heading: "#000000",
+    markup: "#666666",
+    link: "#0068D6",
+  },
+  terminal: {
+    background: "#FFFFFF",
+    foreground: "#171717",
+    cursor: "#000000",
+    selection: "#00000026",
+    ansi: [
+      "#171717", "#BF4448", "#35794A", "#A35200", "#0068D6", "#781FBB", "#08796E", "#A1A1A1",
+      "#666666", "#C8464B", "#3C8152", "#B45E00", "#1072E2", "#9D4DDB", "#0C8378", "#D4D4D4",
+    ],
+  },
+  ui: {
+    background: "#FFFFFF",
+    surface: "#FFFFFF",
+    block: "#FAFAFA",
+    field: "#FAFAFA",
+    code: "#E8E8E8",
+    header: "#FFFFFF",
+    hover: "#F5F5F5",
+    active: "#EBEBEB",
+    border: "#EAEAEA",
+    borderStrong: "#D4D4D4",
+    text: "#171717",
+    strong: "#000000",
+    muted: "#666666",
+    subtle: "#8F8F8F",
+    faint: "#A1A1A1",
+    accent: "#0068D6",
+    onAccent: "#FFFFFF",
+    button: "#000000",
+    onButton: "#FFFFFF",
+    buttonHover: "#000000CC",
+    secondary: "#EBEBEB",
+    secondaryHover: "#E0E0E0",
+    lineHighlight: "#F5F5F5",
+    selection: "#00000021",
+    findMatch: "#A3520040",
+    findBorder: "#A35200",
+    findMatchOther: "#A352001F",
+    added: "#35794A",
+    modified: "#A35200",
+    deleted: "#BF4448",
+    renamed: "#08796E",
+    conflict: "#781FBB",
+    error: "#BF4448",
+    warning: "#A35200",
+    info: "#0068D6",
+    shadow: "#00000026",
+  },
+};
+
+export const classicDark: Palette = {
+  name: "AlxPro Dark Classic",
+  slug: "alxpro-dark-classic",
+  type: "dark",
+  syntax: {
     foreground: "#FFFFFF",
     comment: "#A0A0A0",
     punctuation: "#FFFFFF",
@@ -150,6 +329,7 @@ export const dark: Palette = {
     escape: "#F6608F",
     regex: "#62C073",
     constant: "#52A8FF",
+    binding: "#52A8FF",
     function: "#BF7AF0",
     type: "#52A8FF",
     property: "#BF7AF0",
@@ -205,6 +385,7 @@ export const dark: Palette = {
     lineHighlight: "#1A1A1A",
     selection: "#52A8FF33",
     findMatch: "#F2A20D66",
+    findBorder: "#F2A20D",
     findMatchOther: "#F2A20D33",
     added: "#62C073",
     modified: "#F2A20D",
@@ -218,9 +399,9 @@ export const dark: Palette = {
   },
 };
 
-export const light: Palette = {
-  name: "AlxPro Light",
-  slug: "alxpro-light",
+export const classicLight: Palette = {
+  name: "AlxPro Light Classic",
+  slug: "alxpro-light-classic",
   type: "light",
   syntax: {
     foreground: "#000000",
@@ -232,6 +413,7 @@ export const light: Palette = {
     escape: "#BD2864",
     regex: "#287A3A",
     constant: "#0068D6",
+    binding: "#0068D6",
     function: "#781FBB",
     type: "#0068D6",
     property: "#781FBB",
@@ -289,6 +471,7 @@ export const light: Palette = {
     lineHighlight: "#F5F5F5",
     selection: "#0068D622",
     findMatch: "#A3520040",
+    findBorder: "#A35200",
     findMatchOther: "#A352001F",
     added: "#287A3A",
     modified: "#A35200",
@@ -302,4 +485,4 @@ export const light: Palette = {
   },
 };
 
-export const palettes = [dark, light] as const;
+export const palettes = [dark, light, classicDark, classicLight] as const;

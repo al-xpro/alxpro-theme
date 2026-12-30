@@ -64,6 +64,16 @@
         "label": "AlxPro Light",
         "uiTheme": "vs",
         "path": "./themes/vscode/alxpro-light.json"
+      },
+      {
+        "label": "AlxPro Dark Classic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vscode/alxpro-dark-classic.json"
+      },
+      {
+        "label": "AlxPro Light Classic",
+        "uiTheme": "vs",
+        "path": "./themes/vscode/alxpro-light-classic.json"
       }
     ],
     "markdown.previewStyles": [

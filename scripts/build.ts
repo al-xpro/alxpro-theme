@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { dark, light, palettes } from "../src/palette.ts";
+import { classicDark, classicLight, dark, light, palettes } from "../src/palette.ts";
 import { vscodeTheme } from "../src/formats/vscode.ts";
 import { markdownPreviewCss } from "../src/formats/preview.ts";
 import { terminalFormats } from "../src/formats/terminals.ts";
@@ -47,7 +47,7 @@ const pkg = join(root, "npm");
 rmSync(join(pkg, "dist"), { recursive: true, force: true });
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 write("", "package.json", packageJson(version), pkg);
-write("dist", "index.js", indexJs(dark, light), pkg);
+write("dist", "index.js", indexJs(dark, light, classicDark, classicLight), pkg);
 write("dist", "index.d.ts", indexDts(dark), pkg);
 write("dist", "alxpro.css", css(dark, light), pkg);
 for (const palette of palettes) {
