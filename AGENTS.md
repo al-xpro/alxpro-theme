@@ -20,8 +20,9 @@
 - **Releases:** bump `version` in `package.json`, add a `CHANGELOG.md` entry, merge, and
   tag `vX.Y.Z`. The release workflow does the rest.
 - **The README's demo is rendered, not designed:** `npm run demo` draws `images/demo.webp`
-  from the palette and three samples. Run it when a color changes; `-- --video <folder>`
-  writes frames for a video instead. It's an animated image because GitHub removes videos
+  from the palette and the samples in `scripts/demo.ts`. Its blocks copy alxpro.com's (header,
+  icons, line numbers, highlights): when the site's change, change them here too. Run it when
+  a color changes; `-- --video <folder>` writes frames for a video instead. It's an animated image because GitHub removes videos
   from a README and the Marketplace refuses SVG. The other images in `images/`, the icon
   apart, come from Figma, and only pages of older versions use them: don't delete them while
   a registry still shows one. `npm run images` makes quick renders for pull requests.

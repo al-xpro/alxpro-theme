@@ -7,10 +7,12 @@ import { chromium } from "playwright";
 import { createHighlighter } from "shiki";
 import { shikiTheme } from "../src/formats/npm.ts";
 import { dark, light } from "../src/palette.ts";
+import { BRAND, LINE } from "./demo-icons.ts";
 
 /*
- * The README's demo, `images/demo.webp`: three code blocks, each color's job lit
- * in turn, and a glimmer that repaints them from dark to light and back. Run
+ * The README's demo, `images/demo.webp`: alxpro.com's own code and terminal blocks,
+ * at their metrics, in this theme. Each color's job lights up in turn, then a
+ * glimmer repaints the page from dark to light and on to the next languages. Run
  * `npm run demo` after changing a color; it needs `img2webp` (`brew install webp`)
  * and a connection, for the fonts.
  *
@@ -24,46 +26,199 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const W = 1600;
 const H = 900;
 
-const BLOCKS = [
+
+/* One scene is a tall block and two beside it. `icon` is the header's, as on the site:
+   the language's, or the one the file deserves (Next.js for a page). */
+type Block = {
+  kind: "code" | "terminal" | "tree";
+  name?: string;
+  lang?: string;
+  icon?: string;
+  marked?: number[];
+  added?: number[];
+  removed?: number[];
+  code: string;
+};
+const SCENES: { theme: "dark" | "light"; label: string; blocks: [Block, Block, Block] }[] = [
   {
-    path: "components/card.tsx", label: "TSX", lang: "tsx", x: 40, y: 40, w: 900, h: 732,
-    code: `import { useState } from "react";
+    theme: "dark",
+    label: "React, CSS, Terminal",
+    blocks: [
+      {
+        kind: "code", name: "components/pricing-card.tsx", lang: "tsx", icon: "react",
+        code: `import { useState } from "react";
 
 type Props = { title: string; price: number };
 
-export function Card({ title, price }: Props) {
+export function PricingCard({ title, price }: Props) {
   const [annual, setAnnual] = useState(true);
-  const total = annual ? price * 12 : price;
 
   return (
-    <article className="card" data-annual={annual}>
+    <article className="card">
       <h3>{title}</h3>
-      <Price value={total} currency="USD" />
+      <Price value={annual ? price * 12 : price} />
       <button onClick={() => setAnnual(!annual)}>
         {annual ? "Yearly" : "Monthly"}
       </button>
     </article>
   );
 }`,
-  },
-  {
-    path: "app/globals.css", label: "CSS", lang: "css", x: 964, y: 40, w: 596, h: 416,
-    code: `.card {
+      },
+      {
+        kind: "code", name: "app/globals.css", lang: "css", icon: "css",
+        code: `.card {
   display: grid;
   gap: 1.5rem;
-  color: var(--text);
+  border: 1px solid var(--grid);
 }
 
 .card:hover {
-  scale: 1.02;
+  border-color: #52a8ff;
 }`,
-  },
-  {
-    path: "Terminal", label: "ZSH", lang: "bash", x: 964, y: 480, w: 596, h: 292,
-    code: `pnpm create next-app my-site
+      },
+      {
+        kind: "terminal", name: "Terminal", lang: "bash",
+        code: `pnpm create next-app my-site
 cd my-site && pnpm dev
 git commit -m "Four colors"
 git push && vercel deploy --prod`,
+      },
+    ],
+  },
+  {
+    theme: "light",
+    label: "Next.js, JSON, TypeScript",
+    blocks: [
+      {
+        kind: "code", name: "app/shop/page.tsx", lang: "tsx", icon: "next", marked: [13, 14, 15],
+        code: `import { Suspense } from "react";
+import { getProducts } from "@/lib/products";
+
+export const metadata = { title: "Shop" };
+
+async function Products() {
+  const products = await getProducts({ limit: 12 });
+  return products.map((p) => <Card key={p.id} {...p} />);
+}
+
+export default function Page() {
+  return (
+    <Suspense fallback={<Skeleton count={12} />}>
+      <Products />
+    </Suspense>
+  );
+}`,
+      },
+      {
+        kind: "code", name: "package.json", lang: "json", icon: "json",
+        code: `{
+  "name": "my-site",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  }
+}`,
+      },
+      {
+        kind: "code", name: "lib/price.ts", lang: "ts", icon: "typescript",
+        code: `export const price = (cents: number) =>
+  (cents / 100).toLocaleString("en", {
+    style: "currency", currency: "USD",
+  });`,
+      },
+    ],
+  },
+  {
+    theme: "dark",
+    label: "Vue, Svelte, Markdown",
+    blocks: [
+      {
+        kind: "code", name: "components/Counter.vue", lang: "vue", icon: "vue",
+        code: `<script setup lang="ts">
+import { computed, ref } from "vue";
+
+const props = defineProps<{ start: number }>();
+const count = ref(props.start);
+const double = computed(() => count.value * 2);
+</script>
+
+<template>
+  <button :class="{ active: count > 0 }" @click="count++">
+    {{ count }} and {{ double }}
+  </button>
+</template>
+
+<style scoped>
+.active { color: var(--blue); }
+</style>`,
+      },
+      {
+        kind: "code", name: "src/Counter.svelte", lang: "svelte", icon: "svelte",
+        code: `<script lang="ts">
+  let count = $state(0);
+</script>
+
+<button onclick={() => count++}>
+  Clicked {count} times
+</button>`,
+      },
+      {
+        kind: "code", name: "README.md", lang: "md", icon: "markdown",
+        code: `# My site
+
+Built with **Next.js**, see
+[the docs](https://nextjs.org).
+- \`pnpm dev\` starts it`,
+      },
+    ],
+  },
+  {
+    theme: "light",
+    label: "TypeScript, SQL, file tree",
+    blocks: [
+      {
+        kind: "code", name: "lib/checkout.ts", lang: "ts", icon: "typescript", removed: [8], added: [9, 10],
+        code: `import Stripe from "stripe";
+import { db } from "@/lib/db";
+
+const stripe = new Stripe(process.env.STRIPE_KEY!);
+
+// The price comes from the database, never from the browser.
+export async function createIntent(cart: Cart) {
+  const amount = cart.total;
+  const items = await db.products.find(cart.ids);
+  const amount = items.reduce((sum, i) => sum + i.price, 0);
+
+  return stripe.paymentIntents.create({
+    amount,
+    currency: "eur",
+    automatic_payment_methods: { enabled: true },
+  });
+}`,
+      },
+      {
+        kind: "code", name: "db/best-sellers.sql", lang: "sql", icon: "database",
+        code: `select name, sum(quantity) as sold
+from order_items
+where created_at > '2027-01-01'
+group by name
+order by sold desc;`,
+      },
+      {
+        kind: "tree",
+        code: `app
+├── layout.tsx
+├── page.tsx
+└── shop
+    └── page.tsx  # Suspense
+components
+└── pricing-card.tsx
+lib
+├── checkout.ts
+└── price.ts`,
+      },
+    ],
   },
 ];
 
@@ -76,31 +231,42 @@ const JOBS = [
 ] as const;
 
 /* From the palette itself: `npm/dist` can be left over from another branch. */
-const highlighter = await createHighlighter({ themes: [shikiTheme(dark), shikiTheme(light)] as never[], langs: ["tsx", "css", "bash"] });
-const blocks = BLOCKS.map((b) => {
-  const lines = (theme: string) => highlighter.codeToTokens(b.code, { lang: b.lang as "tsx", theme }).tokens;
-  const inLight = lines("alxpro-light");
-  return {
-    ...b,
-    lines: lines("alxpro-dark").map((line, row) => {
-      /* The two themes cut a line at the same places; its characters are the safe way to match them. */
-      const other = inLight[row]!.flatMap((t) => [...t.content].map(() => t.color!));
-      let col = 0;
-      return line.map((t) => {
-        const token = { text: t.content, col, dark: t.color!, light: other[col]!, italic: ((t.fontStyle ?? 0) & 1) === 1 };
-        col += [...t.content].length;
-        return token;
-      });
-    }),
-  };
+const highlighter = await createHighlighter({
+  themes: [shikiTheme(dark), shikiTheme(light)] as never[],
+  langs: ["tsx", "ts", "css", "bash", "json", "vue", "svelte", "md", "sql"],
 });
+type Piece = { text: string; col: number; color: string; italic: boolean; bold: boolean };
+const pieces = (b: Block, theme: "dark" | "light"): Piece[][] => {
+  const p = theme === "dark" ? dark : light;
+  if (b.kind === "tree") {
+    return b.code.split("\n").map((line) => {
+      const [name, note] = line.split("  # ");
+      const out: Piece[] = [{ text: name!, col: 0, color: p.ui.strong, italic: false, bold: false }];
+      if (note) out.push({ text: `  # ${note}`, col: [...name!].length, color: "#8F8F8F", italic: false, bold: false });
+      return out;
+    });
+  }
+  return highlighter.codeToTokens(b.code, { lang: b.lang as "tsx", theme: p.slug }).tokens.map((line) => {
+    let col = 0;
+    return line.map((t) => {
+      const style = t.fontStyle ?? 0;
+      const piece = { text: t.content, col, color: t.color!, italic: (style & 1) === 1, bold: (style & 2) === 2 };
+      col += [...t.content].length;
+      return piece;
+    });
+  });
+};
+const scenes = SCENES.map((s) => ({ ...s, blocks: s.blocks.map((b) => ({ ...b, lines: pieces(b, s.theme) })) }));
 
 const video = process.argv.indexOf("--video");
 const scene = {
-  W, H, blocks, square: video > 0,
+  W, H, scenes, BRAND, LINE, square: video > 0,
   jobs: JOBS.map(([role, name, what]) => ({ color: dark.syntax[role], name, what })),
-  dark: { page: "#000000", block: "#0A0A0A", border: "#242424", text: dark.ui.text, muted: dark.ui.muted },
-  light: { page: "#FAFAFA", block: "#FFFFFF", border: light.ui.border, text: light.ui.text, muted: light.ui.muted },
+  /* The site's tokens around the code: page, block, hairline, ink, muted, and the lines it calls out. */
+  looks: {
+    dark: { page: "#000000", block: "#000000", bare: "#000000", border: "#1E1E1E", ink: "#FFFFFF", muted: "#A0A0A0", marked: ["#0F3057", "#52A8FF"], added: ["#071209", "#62C073"], removed: ["#4F2226", "#FF6166"] },
+    light: { page: "#FAFAFA", block: "#FFFFFF", bare: "#FAFAFA", border: "#EAEAEA", ink: "#000000", muted: "#666666", marked: ["#E0EFFF", "#0068D6"], added: ["#ECF9EF", "#287A3A"], removed: ["#FEE4E4", "#CB2A2E"] },
+  },
 };
 
 /* Runs in the page. `draw(t)` paints the moment `t`, in seconds. */
@@ -110,60 +276,131 @@ function setup(s: typeof scene) {
     const c = document.createElement("canvas");
     c.width = W;
     c.height = H;
-    return [c, c.getContext("2d")!] as const;
+    /* Drawn on the CPU: the GPU's edges vary a little from one tab to another. */
+    return [c, c.getContext("2d", { willReadFrequently: true })!] as const;
   };
   const clamp = (x: number) => Math.min(1, Math.max(0, x));
   const ease = (x: number) => ((x = clamp(x)) < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
-  const SIZE = 22.5;
-  const LEAD = 35.5;
-  const mono = (weight = 500) => `${weight} ${SIZE}px "Geist Mono"`;
+  type Look = (typeof s.looks)["dark"];
+  type Shown = (typeof s.scenes)[number];
 
-  type Look = { page: string; block: string; border: string; text: string; muted: string };
-  const paint = (look: Look, color: (t: { dark: string; light: string }) => string, alpha: (t: { dark: string }) => number, chrome = true) => {
+  /* alxpro.com's block at its reading size, K times larger: 13px on 24px lines, a 49px
+     header with a 16px icon, 16px at its sides; the terminal's lines are 20px. */
+  const K = 1.6;
+  const TOP = 26;
+  const TALL = 795;
+  const GAP = 20;
+  const LEFT = { x: 26, w: 912 };
+  const RIGHT = { x: LEFT.x + LEFT.w + GAP, w: W - 2 * LEFT.x - LEFT.w - GAP };
+  const mono = (px: number, style = "") => `${style}${px * K}px "Geist Mono"`;
+
+  const place = (shown: Shown) => {
+    const [main, upper, lower] = shown.blocks;
+    const natural = (49 + 40 + upper!.lines.length * 24 + 1) * K;
+    return [
+      { b: main!, ...LEFT, y: TOP, h: TALL },
+      { b: upper!, ...RIGHT, y: TOP, h: natural },
+      { b: lower!, ...RIGHT, y: TOP + natural + GAP, h: TALL - natural - GAP },
+    ];
+  };
+
+  const icon = (g: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, color: string) => {
+    g.save();
+    g.translate(x, y);
+    g.scale(size / 24, size / 24);
+    if (s.BRAND[name]) {
+      g.fillStyle = color;
+      for (const d of s.BRAND[name]!) g.fill(new Path2D(d));
+    } else {
+      g.strokeStyle = color;
+      g.lineWidth = 2;
+      g.lineCap = g.lineJoin = "round";
+      for (const d of s.LINE[name] ?? []) g.stroke(new Path2D(d));
+    }
+    g.restore();
+  };
+
+  /* `only` lights one color and dims the rest; `flat` draws the code alone, in one color. */
+  const paint = (shown: Shown, o: { only?: string; flat?: string } = {}) => {
+    const look: Look = s.looks[shown.theme];
     const [c, g] = sheet();
-    if (chrome) {
+    if (!o.flat) {
       g.fillStyle = look.page;
       g.fillRect(0, 0, W, H);
     }
     g.textBaseline = "alphabetic";
-    for (const b of s.blocks) {
-      if (chrome) {
+    for (const { b, x, y, w, h } of place(shown)) {
+      const terminal = b.kind === "terminal";
+      const head = b.kind === "tree" ? 0 : 49 * K;
+      g.save();
+      g.beginPath();
+      g.roundRect(x, y, w, h, 10 * K);
+      g.clip();
+      if (!o.flat) {
+        g.fillStyle = terminal ? look.bare : look.block;
+        g.fillRect(x, y, w, h);
+        if (head) {
+          g.fillStyle = look.block;
+          g.fillRect(x, y, w, head);
+          g.fillStyle = look.border;
+          g.fillRect(x, y + head - K, w, K);
+          const mid = y + (head - K) / 2;
+          icon(g, terminal ? "terminal" : b.icon!, x + 17 * K, mid - 8 * K, 16 * K, look.ink);
+          g.font = mono(12);
+          g.fillStyle = look.ink;
+          g.fillText(b.name!, x + (17 + 16 + (terminal ? 12 : 8)) * K, mid + 4.2 * K);
+          icon(g, "copy", x + w - (17 + 8 + 16) * K, mid - 8 * K, 16 * K, look.muted);
+        }
+      }
+      const lead = (terminal ? 20 : 24) * K;
+      const pad = (b.kind === "code" ? 20 : 16) * K;
+      g.font = mono(13);
+      const cell = g.measureText("m").width;
+      const digits = String(b.lines.length).length;
+      const numbers = b.kind === "code" ? 2 * K + 16 * K + digits * cell : 0;
+      const from = b.kind === "code" ? x + K + numbers + (12 + 8) * K : x + 17 * K;
+      b.lines.forEach((line, row) => {
+        const top = y + head + pad + row * lead;
+        const base = top + lead / 2 + 4.6 * K;
+        const n = row + 1;
+        const tint = b.marked?.includes(n) ? look.marked : b.added?.includes(n) ? look.added : b.removed?.includes(n) ? look.removed : null;
+        if (tint && !o.flat) {
+          g.fillStyle = tint[0]!;
+          g.fillRect(x, top, w, lead);
+          g.fillStyle = tint[1]!;
+          g.fillRect(x + K, top, 2 * K, lead);
+        }
+        if (numbers && !o.flat) {
+          g.font = mono(13);
+          g.fillStyle = look.muted;
+          g.globalAlpha = o.only ? 0.35 : 1;
+          g.textAlign = "right";
+          g.fillText(String(n), x + K + numbers, base);
+          g.textAlign = "left";
+        }
+        for (const t of line) {
+          g.font = mono(13, (t.italic ? "italic " : "") + (t.bold ? "700 " : ""));
+          g.globalAlpha = o.only && t.color.toUpperCase() !== o.only.toUpperCase() ? 0.2 : 1;
+          g.fillStyle = o.flat ?? t.color;
+          g.fillText(t.text, from + t.col * cell, base);
+        }
+        g.globalAlpha = 1;
+      });
+      g.restore();
+      if (!o.flat) {
         g.beginPath();
-        g.roundRect(b.x + 0.75, b.y + 0.75, b.w - 1.5, b.h - 1.5, 14);
-        g.fillStyle = look.block;
-        g.fill();
-        g.lineWidth = 1.5;
+        g.roundRect(x + K / 2, y + K / 2, w - K, h - K, 9.5 * K);
+        g.lineWidth = K;
         g.strokeStyle = look.border;
         g.stroke();
-        g.fillStyle = look.border;
-        g.fillRect(b.x, b.y + 54, b.w, 1.5);
-        g.fillStyle = look.muted;
-        g.font = '400 19px "Geist Mono"';
-        g.fillText(b.path, b.x + 28, b.y + 34);
-        g.textAlign = "right";
-        g.fillText(b.label, b.x + b.w - 28, b.y + 34);
-        g.textAlign = "left";
       }
-      g.font = mono();
-      const cell = g.measureText("m").width;
-      b.lines.forEach((line, row) => {
-        for (const t of line) {
-          g.font = (t.italic ? "italic " : "") + mono();
-          g.globalAlpha = alpha(t);
-          g.fillStyle = color(t);
-          g.fillText(t.text, b.x + 28 + t.col * cell, b.y + 54 + 47 + row * LEAD);
-        }
-      });
-      g.globalAlpha = 1;
     }
     return c;
   };
 
-  const DARK = paint(s.dark, (t) => t.dark, () => 1);
-  const LIGHT = paint(s.light, (t) => t.light, () => 1);
-  const PLAIN = paint(s.dark, () => "#6B6B6B", () => 1);
-  const LIT = s.jobs.map((j) => paint(s.dark, (t) => t.dark, (t) => (t.dark.toUpperCase() === j.color.toUpperCase() ? 1 : 0.2)));
-  const FLASH = { onDark: paint(s.dark, () => "#FFFFFF", () => 1, false), onLight: paint(s.light, () => "#000000", () => 1, false) };
+  const FULL = s.scenes.map((x) => paint(x));
+  const FLASH = s.scenes.map((x) => paint(x, { flat: x.theme === "dark" ? "#FFFFFF" : "#000000" }));
+  const LIT = s.jobs.map((j) => paint(s.scenes[0]!, { only: j.color }));
 
   const [view, g] = sheet();
   document.body.append(view);
@@ -176,9 +413,9 @@ function setup(s: typeof scene) {
     g.save();
     g.globalAlpha = a;
     g.textBaseline = "alphabetic";
-    g.font = '600 30px "Geist"';
+    g.font = '600 27px "Geist"';
     const w1 = g.measureText(strong).width;
-    g.font = '400 30px "Geist"';
+    g.font = '400 27px "Geist"';
     const gap = rest ? 14 : 0;
     const w2 = rest ? g.measureText(rest).width : 0;
     const lead = dot ? 34 : 0;
@@ -186,16 +423,16 @@ function setup(s: typeof scene) {
     if (dot) {
       g.fillStyle = dot;
       g.beginPath();
-      g.arc(x + 9, 838, 9, 0, 7);
+      g.arc(x + 9, 857, 8, 0, 7);
       g.fill();
     }
     x += lead;
-    g.font = '600 30px "Geist"';
-    g.fillStyle = look.text;
-    g.fillText(strong, x, 848);
-    g.font = '400 30px "Geist"';
+    g.font = '600 27px "Geist"';
+    g.fillStyle = look.ink;
+    g.fillText(strong, x, 866);
+    g.font = '400 27px "Geist"';
     g.fillStyle = look.muted;
-    g.fillText(rest, x + w1 + gap, 848);
+    g.fillText(rest, x + w1 + gap, 866);
     g.restore();
   };
 
@@ -262,48 +499,41 @@ function setup(s: typeof scene) {
   };
 
   /* The story, in seconds. It starts on the finished theme, for whoever only sees the first frame. */
-  const T = { jobs: 1.3, job: 1.25, fade: 0.24, toLight: 6.9, sweep: 1.75, toPlain: 11, toDark: 13.2, end: 15.2 };
+  const JOB = { from: 1.3, each: 1.25, fade: 0.24 };
+  const SWEEP = 1.7;
+  const turns = [6.9, 11.1, 15.3, 19.5];
+  const END = turns[3]! + SWEEP + 0.3;
+  const name = (i: number) => (s.scenes[i]!.theme === "dark" ? "AlxPro Dark" : "AlxPro Light");
+  const say = (i: number, a: number) => caption(name(i), s.scenes[i]!.label, s.looks[s.scenes[i]!.theme], null, a);
   const draw = (t: number) => {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalAlpha = 1;
     g.clearRect(0, 0, W, H);
-    const swap = (start: number) => clamp((t - start) / T.sweep);
-    const half = (p: number) => clamp((p - 0.42) / 0.16);
-    const P = s.dark;
-    if (t < T.toLight) {
-      g.drawImage(DARK, 0, 0);
+    const turn = turns.findLastIndex((at) => t >= at);
+    if (turn < 0) {
+      g.drawImage(FULL[0]!, 0, 0);
       let rest = 1;
       s.jobs.forEach((j, i) => {
-        const from = T.jobs + i * T.job;
-        const a = Math.min(clamp((t - from) / T.fade), 1 - clamp((t - from - T.job) / T.fade));
+        const from = JOB.from + i * JOB.each;
+        const a = Math.min(clamp((t - from) / JOB.fade), 1 - clamp((t - from - JOB.each) / JOB.fade));
         if (a <= 0) return;
         /* Each look covers the one before it, so two that cross never let the full theme flash through. */
-        g.globalAlpha = i > 0 && t - from < T.fade ? clamp((t - from) / T.fade) : a;
+        g.globalAlpha = i > 0 && t - from < JOB.fade ? clamp((t - from) / JOB.fade) : a;
         g.drawImage(LIT[i]!, 0, 0);
         g.globalAlpha = 1;
-        caption(j.name, j.what, P, j.color, a);
+        caption(j.name, j.what, s.looks.dark, j.color, a);
         rest = Math.min(rest, 1 - a);
       });
-      const busy = t > T.jobs && t < T.jobs + T.job * s.jobs.length;
-      caption("AlxPro Dark", "", P, null, busy ? (t < T.jobs + T.fade ? rest : 0) : rest);
-    } else if (t < T.toPlain) {
-      const p = swap(T.toLight);
-      if (p < 1) sweep(DARK, LIGHT, p, FLASH.onDark, false);
-      else g.drawImage(LIGHT, 0, 0);
-      caption("AlxPro Dark", "", P, null, 1 - half(p));
-      caption("AlxPro Light", "", s.light, null, half(p));
-    } else if (t < T.toDark) {
-      const p = swap(T.toPlain);
-      if (p < 1) sweep(LIGHT, PLAIN, p, FLASH.onLight, true);
-      else g.drawImage(PLAIN, 0, 0);
-      caption("AlxPro Light", "", s.light, null, 1 - half(p));
-      caption("Plain code", "", P, null, half(p));
+      const between = t > JOB.from + JOB.fade && t < JOB.from + JOB.each * s.jobs.length;
+      say(0, between ? 0 : rest);
     } else {
-      const p = swap(T.toDark);
-      if (p < 1) sweep(PLAIN, DARK, p, FLASH.onDark, false);
-      else g.drawImage(DARK, 0, 0);
-      caption("Plain code", "", P, null, 1 - half(p));
-      caption("AlxPro Dark", "", P, null, half(p));
+      const next = (turn + 1) % s.scenes.length;
+      const p = clamp((t - turns[turn]!) / SWEEP);
+      if (p < 1) sweep(FULL[turn]!, FULL[next]!, p, FLASH[turn]!, s.scenes[turn]!.theme === "light");
+      else g.drawImage(FULL[next]!, 0, 0);
+      const half = clamp((p - 0.42) / 0.16);
+      say(turn, 1 - half);
+      say(next, half);
     }
     if (s.square) return view.toDataURL("image/png");
     /* Rounded, with a hairline that shows on any page. */
@@ -319,7 +549,7 @@ function setup(s: typeof scene) {
     g.stroke();
     return view.toDataURL("image/png");
   };
-  Object.assign(window, { draw, END: T.end, STILL: T.toLight + T.sweep * 0.5 });
+  Object.assign(window, { draw, END, STILL: turns[0]! + SWEEP * 0.5 });
 }
 
 const fps = video > 0 ? 60 : 25;
@@ -329,9 +559,9 @@ const browser = await chromium.launch({ channel: "chrome" }).catch(() => chromiu
 type Page = typeof globalThis & { draw(t: number): string; END: number; STILL: number };
 const open = async () => {
   const tab = await browser.newPage();
-  await tab.setContent(`<!doctype html><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:ital,wght@0,400;0,500;1,500&display=block"><style>body{margin:0}</style>`, { waitUntil: "load" });
+  await tab.setContent(`<!doctype html><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:ital,wght@0,400;0,700;1,400&display=block"><style>body{margin:0}</style>`, { waitUntil: "load" });
   /* A canvas doesn't wait for a font, and says nothing when it draws with another. */
-  const found = await tab.evaluate(async () => (await Promise.all(['500 22px "Geist Mono"', 'italic 500 22px "Geist Mono"', '400 19px "Geist Mono"', '600 30px "Geist"', '400 30px "Geist"'].map((f) => document.fonts.load(f)))).every((f) => f.length > 0));
+  const found = await tab.evaluate(async () => (await Promise.all(['400 20px "Geist Mono"', 'italic 400 20px "Geist Mono"', '700 20px "Geist Mono"', '600 27px "Geist"', '400 27px "Geist"'].map((f) => document.fonts.load(f)))).every((f) => f.length > 0));
   if (!found) throw new Error("Geist didn't load: is there a connection?");
   await tab.evaluate(setup, scene);
   return tab;
