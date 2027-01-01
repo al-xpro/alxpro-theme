@@ -4,6 +4,15 @@ All notable changes to this project. Versions follow [semver](https://semver.org
 patch changes a color, a minor adds a format or a language, a major changes what a role
 means.
 
+## Unreleased
+
+### Changed
+
+- The README's demo shows the code, terminal and file tree blocks of
+  [alxpro.com](https://www.alxpro.com), with their headers and icons, and more languages:
+  React, CSS, Next.js, JSON, TypeScript, Vue, Svelte, Markdown, a diff and SQL.
+- The icon has rounded corners, like an app's.
+
 ## 2.0.0 — 2027-01-01
 
 ### Changed
