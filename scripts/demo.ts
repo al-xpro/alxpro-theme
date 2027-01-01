@@ -332,7 +332,7 @@ const open = async () => {
   /* A canvas doesn't wait for a font, and says nothing when it draws with another. */
   const found = await tab.evaluate(async () => (await Promise.all(['500 22px "Geist Mono"', 'italic 500 22px "Geist Mono"', '400 19px "Geist Mono"', '600 30px "Geist"', '400 30px "Geist"'].map((f) => document.fonts.load(f)))).every((f) => f.length > 0));
   if (!found) throw new Error("Geist didn't load: is there a connection?");
-  await tab.addScriptTag({ content: `var __name = (f) => f; (${setup.toString()})(${JSON.stringify(scene)})` });
+  await tab.evaluate(setup, scene);
   return tab;
 };
 const png = (data: string) => Buffer.from(data.slice(data.indexOf(",") + 1), "base64");
