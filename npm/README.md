@@ -24,7 +24,7 @@
   <a href="https://github.com/al-xpro/alxpro-theme#terminals"><b>Terminals</b></a>
 </p>
 
-![AlxPro Dark and AlxPro Light, side by side, on a React component](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/hero.png)
+![ALXPRO THEME, half on black and half on white, over the same code in both themes](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/glimmer.png)
 
 - **Shiki themes**, for Shiki and everything built on it: rehype-pretty-code, Expressive
   Code and Starlight, Fumadocs, Nextra.
@@ -161,8 +161,6 @@ one, in kebab case:
 ```
 
 ## The palette
-
-![Every color role, with its hex in AlxPro Dark and AlxPro Light](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/palette.png)
 
 | Role | CSS variable | In `palette.dark` and `palette.light` |
 | --- | --- | --- |

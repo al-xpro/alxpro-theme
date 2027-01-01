@@ -19,9 +19,12 @@
   its parameters. Don't spread it to other roles.
 - **Releases:** bump `version` in `package.json`, add a `CHANGELOG.md` entry, merge, and
   tag `vX.Y.Z`. The release workflow does the rest.
-- **The images in `images/` are designed in Figma** (the "AlxPro Theme · Images" file) and
-  exported from there; no script writes to `images/`. If colors change, ask Alex to update
-  and re-export them. `npm run images` makes quick renders for pull requests instead.
+- **The README's hero is rendered, not designed:** `npm run hero` draws `images/glimmer.png`,
+  an animated PNG, from the palette, the banner and a few lines of code. Run it when a color
+  changes. It's a PNG because the Marketplace refuses SVG. The other images in `images/` come
+  from Figma (the "AlxPro Theme · Images" file), and only pages of older versions use them:
+  don't delete them while a registry still shows one. `npm run images` makes quick renders
+  for pull requests.
 - **The banner lives in `src/banner.ts`.** `install.sh` keeps its own copy because it runs
   alone through `curl | bash`; change both, and `npm run check` confirms they match.
 
