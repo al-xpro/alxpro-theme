@@ -2,9 +2,10 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { createHighlighter } from "shiki";
+import { shikiTheme } from "../src/formats/npm.ts";
 import { dark, light } from "../src/palette.ts";
 
 /*
@@ -74,8 +75,8 @@ const JOBS = [
   ["attribute", "Amber", "props"],
 ] as const;
 
-const npm = await import(pathToFileURL(join(root, "npm/dist/index.js")).href);
-const highlighter = await createHighlighter({ themes: [npm.alxproDark, npm.alxproLight], langs: ["tsx", "css", "bash"] });
+/* From the palette itself: `npm/dist` can be left over from another branch. */
+const highlighter = await createHighlighter({ themes: [shikiTheme(dark), shikiTheme(light)] as never[], langs: ["tsx", "css", "bash"] });
 const blocks = BLOCKS.map((b) => {
   const lines = (theme: string) => highlighter.codeToTokens(b.code, { lang: b.lang as "tsx", theme }).tokens;
   const inLight = lines("alxpro-light");
