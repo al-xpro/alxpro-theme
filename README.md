@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/glimmer-still.png">
-    <img src="images/glimmer.png" alt="ALXPRO THEME, half on black and half on white, over the same code in both themes. A glimmer of purple, blue, teal and amber crosses the letters." width="100%">
-  </picture>
+  <img src="images/icon.png" alt="The AlxPro logo: A, L and X in a broken ring" width="112" height="112">
 </p>
 
 <h1 align="center">AlxPro Theme</h1>
@@ -17,6 +14,13 @@
   <a href="https://open-vsx.org/extension/alxpro/alxpro-theme"><b>Cursor, Windsurf, VSCodium</b></a> ·
   <a href="#terminals"><b>Terminals</b></a> ·
   <a href="https://www.npmjs.com/package/alxpro-theme"><b>npm</b></a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/demo-still.png">
+    <img src="images/demo.webp" alt="Three code blocks, TSX, CSS and a terminal. Each color lights up in turn across all three, then a glimmer repaints them from AlxPro Dark to AlxPro Light and back." width="100%">
+  </picture>
 </p>
 
 | Color | Its one job |

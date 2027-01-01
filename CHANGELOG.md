@@ -16,8 +16,9 @@ means.
 - The line of the block the cursor is in is blue, like the box around its two braces, instead
   of a gray close to every other line's. The same goes for `editor.guides.bracketPairs`.
 
-- The README is shorter and opens with the theme itself: the same code on black and on white,
-  under lettering that glimmers in the four colors.
+- The README is shorter, and shows the theme moving: three code blocks where each color's job
+  lights up in turn, and a glimmer repaints them from dark to light.
+- The icon is the new AlxPro logo.
 
 ### Added
 

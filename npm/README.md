@@ -24,7 +24,7 @@
   <a href="https://github.com/al-xpro/alxpro-theme#terminals"><b>Terminals</b></a>
 </p>
 
-![ALXPRO THEME, half on black and half on white, over the same code in both themes](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/glimmer.png)
+![Three code blocks repainted from AlxPro Dark to AlxPro Light by a glimmer](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/demo.webp)
 
 - **Shiki themes**, for Shiki and everything built on it: rehype-pretty-code, Expressive
   Code and Starlight, Fumadocs, Nextra.

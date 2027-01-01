@@ -143,7 +143,7 @@
     "typecheck": "tsc",
     "preview": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/serve.ts",
     "images": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/images.ts",
-    "hero": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/hero.ts",
+    "demo": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/demo.ts",
     "package": "mkdir -p dist && vsce package --no-dependencies --out dist/",
     "vscode:prepublish": "npm run build && npm run check",
     "scopes": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/scopes.ts"
