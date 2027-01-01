@@ -348,6 +348,10 @@
         <button data-mode="dark">Dark</button>
         <button data-mode="light">Light</button>
       </div>
+      <div class="group" role="group" aria-label="Palette" id="sets">
+        <button data-set="new">New</button>
+        <button data-set="classic">Classic</button>
+      </div>
       <div class="group" role="group" aria-label="Font size" id="sizes">
         <button data-size="12">12</button>
         <button data-size="13">13</button>
@@ -367,6 +371,8 @@
       const THEME_FILES = {
         dark: "../themes/vscode/alxpro-dark.json",
         light: "../themes/vscode/alxpro-light.json",
+        classicDark: "../themes/vscode/alxpro-dark-classic.json",
+        classicLight: "../themes/vscode/alxpro-light-classic.json",
       };
       const SAMPLES = "../samples/";
 
@@ -382,6 +388,7 @@
       const state = {
         tab: params.get("tab") ?? "code",
         mode: params.get("mode") ?? (shot ? "dark" : "both"),
+        set: params.get("set") ?? "new",
         sample: params.get("sample") ?? "all",
         size: params.get("size") ?? "13",
       };
@@ -719,6 +726,7 @@
       function syncControls(manifest) {
         for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-pressed", String(b.dataset.tab === state.tab));
         for (const b of document.querySelectorAll("#modes button")) b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode));
+        for (const b of document.querySelectorAll("#sets button")) b.setAttribute("aria-pressed", String(b.dataset.set === state.set));
         for (const b of document.querySelectorAll("#sizes button")) b.setAttribute("aria-pressed", String(b.dataset.size === state.size));
         document.documentElement.style.setProperty("--code-size", `${state.size}px`);
 
@@ -744,26 +752,27 @@
       }
       $("#tabs").addEventListener("click", (e) => e.target.dataset.tab && update({ tab: e.target.dataset.tab }));
       $("#modes").addEventListener("click", (e) => e.target.dataset.mode && update({ mode: e.target.dataset.mode }));
+      $("#sets").addEventListener("click", (e) => e.target.dataset.set && update({ set: e.target.dataset.set }));
       $("#sizes").addEventListener("click", (e) => e.target.dataset.size && update({ size: e.target.dataset.size }));
 
       try {
-        const [dark, light, manifest] = await Promise.all([
-          fetchOk(THEME_FILES.dark).then((r) => r.json()),
-          fetchOk(THEME_FILES.light).then((r) => r.json()),
+        const [dark, light, classicDark, classicLight, manifest] = await Promise.all([
+          ...Object.values(THEME_FILES).map((file) => fetchOk(file).then((r) => r.json())),
           fetchOk(`${SAMPLES}manifest.json`).then((r) => r.json()),
         ]);
-        const themes = { dark, light };
+        const sets = { new: { dark, light }, classic: { dark: classicDark, light: classicLight } };
 
         const [codeSources, termSources, highlighter] = await Promise.all([
           Promise.all(manifest.code.map((s) => fetchOk(SAMPLES + s.file).then((r) => r.text()))),
           Promise.all(manifest.terminal.map((n) => fetchOk(`${SAMPLES}terminal/${n}.ansi`).then((r) => r.text()))),
-          createHighlighter({ themes: [dark, light], langs: [...new Set(manifest.code.map((s) => s.lang))] }),
+          createHighlighter({ themes: [dark, light, classicDark, classicLight], langs: [...new Set(manifest.code.map((s) => s.lang))] }),
         ]);
         const code = new Map(manifest.code.map((s, i) => [s.file, { sample: s, source: codeSources[i] }]));
         const term = new Map(manifest.terminal.map((n, i) => [n, termSources[i]]));
 
         render = () => {
           const modes = state.mode === "both" ? ["dark", "light"] : [state.mode];
+          const themes = sets[state.set] ?? sets.new;
           const row = (make) => h("div", { class: "row", vars: { "--cols": String(modes.length) } }, modes.map((m) => make(themes[m])));
 
           if (shot) {

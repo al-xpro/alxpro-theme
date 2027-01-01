@@ -24,7 +24,7 @@
   <a href="https://github.com/al-xpro/alxpro-theme#terminals"><b>Terminals</b></a>
 </p>
 
-![AlxPro Dark and AlxPro Light, side by side, on a React component](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/hero.png)
+![Three code blocks repainted from AlxPro Dark to AlxPro Light by a glimmer](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/demo.webp)
 
 - **Shiki themes**, for Shiki and everything built on it: rehype-pretty-code, Expressive
   Code and Starlight, Fumadocs, Nextra.
@@ -32,8 +32,8 @@
   prompt of a terminal block you draw yourself.
 - **Every color as a CSS custom property**, light on `:root` and dark under `.dark` or
   `[data-theme="dark"]`, ready for Tailwind's `@theme`.
-- **Pure black and pure white**, with a few accents that mean one thing each: pink
-  keywords, green strings, blue values and types, purple functions, amber props.
+- **Pure black and pure white**, with four colors that have one job each: purple keywords,
+  blue functions, types and tags, teal values, amber props.
 - **Readable**: every syntax and terminal text color is at least 4.5:1 (WCAG AA) against
   its background, checked on every change.
 - **Small and typed**: ES modules, TypeScript types, no dependencies.
@@ -47,6 +47,7 @@ npm install alxpro-theme
 | Import | What it is |
 | --- | --- |
 | `alxproDark`, `alxproLight`, `themes` | Shiki / TextMate themes, named `alxpro-dark` and `alxpro-light` |
+| `classic.dark`, `classic.light` | The same themes in the colors of version 1, named `alxpro-dark-classic` and `alxpro-light-classic` |
 | `terminal.dark`, `terminal.light` | Terminal colors as xterm.js's `ITheme`, plus a block's `header`, `border`, `muted` and `prompt` |
 | `palette.dark`, `palette.light` | Every color: syntax roles, the 16 ANSI colors, editor UI |
 | `alxpro-theme/dark.json`, `alxpro-theme/light.json` | The Shiki themes as JSON files |
@@ -161,16 +162,14 @@ one, in kebab case:
 
 ## The palette
 
-![Every color role, with its hex in AlxPro Dark and AlxPro Light](https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/palette.png)
-
 | Role | CSS variable | In `palette.dark` and `palette.light` |
 | --- | --- | --- |
-| Text, punctuation, parameters | `--alxpro-syntax-foreground` | `syntax.foreground` |
+| Text: variables, properties, parameters | `--alxpro-syntax-foreground` | `syntax.foreground` |
+| Punctuation and operators | `--alxpro-syntax-punctuation` | `syntax.punctuation` |
 | Comments | `--alxpro-syntax-comment` | `syntax.comment` |
-| Keywords, operators, JSON keys, CSS units | `--alxpro-syntax-keyword` | `syntax.keyword` |
-| Strings, HTML tags, shell arguments | `--alxpro-syntax-string` | `syntax.string` |
-| Numbers, `const` names, types, components | `--alxpro-syntax-constant` | `syntax.constant` |
-| Functions, properties, CSS classes, shell commands | `--alxpro-syntax-function` | `syntax.function` |
+| Keywords | `--alxpro-syntax-keyword` | `syntax.keyword` |
+| Functions, types, components, tags, shell commands, JSON keys | `--alxpro-syntax-function` | `syntax.function` |
+| Strings, numbers, CSS units | `--alxpro-syntax-string` | `syntax.string` |
 | Props: attributes in markup, and the props a component receives | `--alxpro-syntax-attribute` | `syntax.attribute` |
 | Deletions | `--alxpro-syntax-deleted` | `syntax.deleted` |
 

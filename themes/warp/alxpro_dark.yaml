@@ -7,8 +7,8 @@ details: darker
 terminal_colors:
   normal:
     black: "#1f1f1f"
-    red: "#ff6166"
-    green: "#62c073"
+    red: "#eb7a7e"
+    green: "#7fc08f"
     yellow: "#f2a20d"
     blue: "#52a8ff"
     magenta: "#bf7af0"
@@ -16,8 +16,8 @@ terminal_colors:
     white: "#d4d4d4"
   bright:
     black: "#8f8f8f"
-    red: "#ff8a8e"
-    green: "#8bd99a"
+    red: "#f2a0a2"
+    green: "#a3d5b0"
     yellow: "#ffc53d"
     blue: "#8cc8ff"
     magenta: "#d6a6f7"

@@ -1,14 +1,14 @@
 palette = 0=#171717
-palette = 1=#cb2a2e
-palette = 2=#287a3a
+palette = 1=#bf4448
+palette = 2=#35794a
 palette = 3=#a35200
 palette = 4=#0068d6
 palette = 5=#781fbb
 palette = 6=#08796e
 palette = 7=#a1a1a1
 palette = 8=#666666
-palette = 9=#e1292f
-palette = 10=#358443
+palette = 9=#c8464b
+palette = 10=#3c8152
 palette = 11=#b45e00
 palette = 12=#1072e2
 palette = 13=#9d4ddb
@@ -18,4 +18,4 @@ background = #ffffff
 foreground = #171717
 cursor-color = #000000
 cursor-text = #ffffff
-selection-background = #d9e8f9
+selection-background = #d9d9d9

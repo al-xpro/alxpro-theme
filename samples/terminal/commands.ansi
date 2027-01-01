@@ -1,16 +1,16 @@
-\033[32m❯\033[0m \033[35mcd\033[0m \033[32m~/acme\033[0m && \033[35mgit\033[0m \033[32mpull --rebase\033[0m && \033[35mpnpm\033[0m \033[32minstall\033[0m
-\033[32m❯\033[0m \033[35mpnpm\033[0m \033[32mdlx shadcn@latest add button card\033[0m
-\033[32m❯\033[0m \033[35mnpx\033[0m \033[32mcreate-next-app@latest my-app --ts --tailwind --app\033[0m
-\033[32m❯\033[0m \033[35mbunx\033[0m \033[32m--bun vite build\033[0m
-\033[32m❯\033[0m \033[35msudo\033[0m \033[32mrm -rf node_modules .next\033[0m
-\033[32m❯\033[0m \033[35mmkdir\033[0m \033[32m-p src/components\033[0m && \033[35mtouch\033[0m \033[32msrc/components/button.tsx\033[0m
-\033[32m❯\033[0m \033[35mcat\033[0m \033[32mpackage.json\033[0m | \033[35mgrep\033[0m \033[32m-i "next"\033[0m
-\033[32m❯\033[0m \033[35mcurl\033[0m \033[32m-fsSL https://example.com/install.sh\033[0m | \033[35mbash\033[0m
-\033[32m❯\033[0m \033[35mdocker\033[0m \033[32mcompose up -d --build\033[0m
-\033[32m❯\033[0m \033[35mgh\033[0m \033[32mpr create --fill --base main\033[0m
-\033[32m❯\033[0m \033[35mvercel\033[0m \033[32mdeploy --prod\033[0m
-\033[32m❯\033[0m \033[35mecho\033[0m \033[32m"NEXT_PUBLIC_SITE_URL=http://localhost:3000"\033[0m > \033[32m.env.local\033[0m
-\033[32m❯\033[0m \033[35mls\033[0m \033[32m-la\033[0m
+\033[32m❯\033[0m \033[34mcd\033[0m ~/acme\033[0m && \033[34mgit\033[0m pull --rebase\033[0m && \033[34mpnpm\033[0m install\033[0m
+\033[32m❯\033[0m \033[34mpnpm\033[0m dlx shadcn@latest add button card\033[0m
+\033[32m❯\033[0m \033[34mnpx\033[0m create-next-app@latest my-app --ts --tailwind --app\033[0m
+\033[32m❯\033[0m \033[34mbunx\033[0m --bun vite build\033[0m
+\033[32m❯\033[0m \033[34msudo\033[0m rm -rf node_modules .next\033[0m
+\033[32m❯\033[0m \033[34mmkdir\033[0m -p src/components\033[0m && \033[34mtouch\033[0m src/components/button.tsx\033[0m
+\033[32m❯\033[0m \033[34mcat\033[0m package.json\033[0m | \033[34mgrep\033[0m -i "next"\033[0m
+\033[32m❯\033[0m \033[34mcurl\033[0m -fsSL https://example.com/install.sh\033[0m | \033[34mbash\033[0m
+\033[32m❯\033[0m \033[34mdocker\033[0m compose up -d --build\033[0m
+\033[32m❯\033[0m \033[34mgh\033[0m pr create --fill --base main\033[0m
+\033[32m❯\033[0m \033[34mvercel\033[0m deploy --prod\033[0m
+\033[32m❯\033[0m \033[34mecho\033[0m "NEXT_PUBLIC_SITE_URL=http://localhost:3000"\033[0m > \033[0m.env.local\033[0m
+\033[32m❯\033[0m \033[34mls\033[0m -la\033[0m
 total 48
 drwxr-xr-x  12 you  staff   384 Oct 25 17:20 \033[1;34m.\033[0m
 drwxr-xr-x   8 you  staff   256 Oct 25 09:02 \033[1;34m..\033[0m

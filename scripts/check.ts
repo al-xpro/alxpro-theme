@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { palettes, type Hex, type Palette } from "../src/palette.ts";
+import { dark, light, palettes, type Hex, type Palette } from "../src/palette.ts";
 import { banner } from "../src/banner.ts";
 
 /*
@@ -126,13 +126,28 @@ for (const p of palettes) {
 /* The npm package, as a site would use it: Shiki loads both themes and colors a line with them. */
 const npm = await import(pathToFileURL(join(root, "npm/dist/index.js")).href);
 const { createHighlighter } = await import("shiki");
-const highlighter = await createHighlighter({ themes: [npm.alxproDark, npm.alxproLight], langs: ["tsx"] });
+const highlighter = await createHighlighter({ themes: [npm.alxproDark, npm.alxproLight, npm.classic.dark, npm.classic.light], langs: ["tsx"] });
 for (const p of palettes) {
   const [line] = highlighter.codeToTokens('const name = "x";', { lang: "tsx", theme: p.slug }).tokens;
   const color = (text: string) => line.find((t) => t.content.includes(text))?.color?.toUpperCase();
   expect(color("const") === p.syntax.keyword, `npm: Shiki colors \`const\` ${color("const")} in ${p.slug}`);
   expect(color("x") === p.syntax.string, `npm: Shiki colors a string ${color("x")} in ${p.slug}`);
+}
+for (const p of [dark, light]) {
   expect(npm.terminal[p.type].red === p.terminal.ansi[1], `npm: terminal.${p.type}.red isn't the palette's`);
+}
+
+/* Code uses alxpro.com's four service colors and nothing else with a hue; red and green are for changes. */
+const gray = (hex: Hex) => new Set([hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)]).size === 1;
+const SERVICES: Record<Palette["type"], Hex[]> = {
+  dark: ["#BF7AF0", "#52A8FF", "#0BC6B4", "#F2A20D"],
+  light: ["#781FBB", "#0068D6", "#08796E", "#A35200"],
+};
+for (const p of [dark, light]) {
+  for (const [role, color] of Object.entries(p.syntax) as [string, Hex][]) {
+    const change = role === "inserted" || role === "deleted";
+    expect(change || gray(color) || SERVICES[p.type].includes(color), `${p.name}: syntax.${role} ${color} isn't one of the site's colors`);
+  }
 }
 const versions = ["package.json", "npm/package.json"].map((f) => JSON.parse(readFileSync(join(root, f), "utf8")).version);
 expect(versions[0] === versions[1], `npm/package.json is ${versions[1]}, the extension ${versions[0]}: run npm run build`);
