@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/al-xpro/alxpro-theme/main/images/demo-still.png">
-    <img src="images/demo.webp" alt="Code and terminal blocks in AlxPro Dark, where each color lights up in turn. A glimmer then repaints them through AlxPro Light and back, from React and CSS to Next.js, Vue, Svelte, SQL and a file tree." width="100%">
+    <img src="images/demo.webp" alt="React, Next.js, Vue and Svelte in AlxPro Dark, where each color lights up in turn. A glimmer then repaints the page in AlxPro Light and back, with TypeScript, CSS, JSON, a terminal, a diff, SQL, a file tree and Markdown." width="100%">
   </picture>
 </p>
 
