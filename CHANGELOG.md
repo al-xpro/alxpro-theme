@@ -4,7 +4,9 @@ All notable changes to this project. Versions follow [semver](https://semver.org
 patch changes a color, a minor adds a format or a language, a major changes what a role
 means.
 
-## Unreleased
+## 2.0.1 — 2027-01-02
+
+The first 2.x on npm, the VS Code Marketplace and Open VSX: see 2.0.0 for the new colors.
 
 ### Changed
 

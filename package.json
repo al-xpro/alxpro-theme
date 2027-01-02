@@ -2,7 +2,7 @@
   "name": "alxpro-theme",
   "displayName": "AlxPro Theme",
   "description": "Black, white, and four colors with one job each: dark and light themes for VS Code, with matching colors for eight terminals.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publisher": "alxpro",
   "author": {
     "name": "Alex Prostamo",
