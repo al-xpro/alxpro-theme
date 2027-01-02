@@ -9,8 +9,8 @@ means.
 ### Changed
 
 - The README's demo shows the code, terminal and file tree blocks of
-  [alxpro.com](https://www.alxpro.com), with their headers and icons, and more languages:
-  React, CSS, Next.js, JSON, TypeScript, Vue, Svelte, Markdown, a diff and SQL.
+  [alxpro.com](https://www.alxpro.com), with their headers and icons: React, Next.js, Vue and
+  Svelte together, then TypeScript, CSS, JSON, a terminal, a diff, SQL, a file tree and Markdown.
 - The icon has rounded corners, like an app's.
 
 ## 2.0.0 — 2027-01-01

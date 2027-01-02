@@ -27,8 +27,9 @@ const W = 1600;
 const H = 900;
 
 
-/* One scene is a tall block and two beside it. `icon` is the header's, as on the site:
-   the language's, or the one the file deserves (Next.js for a page). */
+/* One scene is four blocks in two columns; the last of a column fills what's left. The
+   frameworks come together, in both themes, and the other files in between. `icon` is the
+   header's, as on the site: the language's, or the one the file deserves (Next.js for a page). */
 type Block = {
   kind: "code" | "terminal" | "tree";
   name?: string;
@@ -39,187 +40,159 @@ type Block = {
   removed?: number[];
   code: string;
 };
-const SCENES: { theme: "dark" | "light"; label: string; blocks: [Block, Block, Block] }[] = [
+type Column = [Block, Block];
+const FRAMEWORKS: [Column, Column] = [
+  [
+    {
+      kind: "code", name: "components/Counter.tsx", lang: "tsx", icon: "react",
+      code: `import { useState } from "react";
+
+export function Counter({ start = 0 }) {
+  const [count, setCount] = useState(start);
+  const add = () => setCount(count + 1);
+  return <button onClick={add}>Clicked {count}</button>;
+}`,
+    },
+    {
+      kind: "code", name: "components/Counter.vue", lang: "vue", icon: "vue",
+      code: `<script setup lang="ts">
+const count = defineModel<number>({ default: 0 });
+</script>
+
+<template>
+  <button @click="count++">Clicked {{ count }}</button>
+</template>`,
+    },
+  ],
+  [
+    {
+      kind: "code", name: "app/shop/page.tsx", lang: "tsx", icon: "next",
+      code: `import { Card, getProducts } from "@/lib/shop";
+export const metadata = { title: "Shop" };
+
+export default async function Page() {
+  const items = await getProducts({ limit: 12 });
+  return items.map((p) => <Card key={p.id} {...p} />);
+}`,
+    },
+    {
+      kind: "code", name: "src/Counter.svelte", lang: "svelte", icon: "svelte",
+      code: `<script lang="ts">
+  const { step = 1 } = $props();
+  let count = $state(0);
+  const next = $derived(count + step);
+</script>
+
+<button onclick={() => (count = next)}>{count}</button>`,
+    },
+  ],
+];
+const SCENES: { theme: "dark" | "light"; label: string; columns: [Column, Column] }[] = [
+  { theme: "dark", label: "React, Next.js, Vue, Svelte", columns: FRAMEWORKS },
   {
-    theme: "dark",
-    label: "React, CSS, Terminal",
-    blocks: [
-      {
-        kind: "code", name: "components/pricing-card.tsx", lang: "tsx", icon: "react",
-        code: `import { useState } from "react";
+    theme: "light",
+    label: "TypeScript, CSS, JSON, Terminal",
+    columns: [
+      [
+        {
+          kind: "code", name: "lib/total.ts", lang: "ts", icon: "typescript", marked: [7, 8],
+          code: `import { db } from "@/lib/db";
 
-type Props = { title: string; price: number };
+type Cart = { ids: string[]; code?: string };
 
-export function PricingCard({ title, price }: Props) {
-  const [annual, setAnnual] = useState(true);
+// The price comes from the database, not the browser.
+export async function total({ ids, code }: Cart) {
+  const items = await db.products.find(ids);
+  const sum = items.reduce((n, i) => n + i.price, 0);
 
-  return (
-    <article className="card">
-      <h3>{title}</h3>
-      <Price value={annual ? price * 12 : price} />
-      <button onClick={() => setAnnual(!annual)}>
-        {annual ? "Yearly" : "Monthly"}
-      </button>
-    </article>
-  );
+  return code === "WELCOME" ? sum * 0.9 : sum;
 }`,
-      },
-      {
-        kind: "code", name: "app/globals.css", lang: "css", icon: "css",
-        code: `.card {
-  display: grid;
-  gap: 1.5rem;
-  border: 1px solid var(--grid);
-}
-
-.card:hover {
-  border-color: #52a8ff;
-}`,
-      },
-      {
-        kind: "terminal", name: "Terminal", lang: "bash",
-        code: `pnpm create next-app my-site
+        },
+        {
+          kind: "terminal", name: "Terminal", lang: "bash",
+          code: `pnpm create next-app my-site
 cd my-site && pnpm dev
 git commit -m "Four colors"
 git push && vercel deploy --prod`,
-      },
-    ],
-  },
-  {
-    theme: "light",
-    label: "Next.js, JSON, TypeScript",
-    blocks: [
-      {
-        kind: "code", name: "app/shop/page.tsx", lang: "tsx", icon: "next", marked: [13, 14, 15],
-        code: `import { Suspense } from "react";
-import { getProducts } from "@/lib/products";
-
-export const metadata = { title: "Shop" };
-
-async function Products() {
-  const products = await getProducts({ limit: 12 });
-  return products.map((p) => <Card key={p.id} {...p} />);
+        },
+      ],
+      [
+        {
+          kind: "code", name: "app/globals.css", lang: "css", icon: "css",
+          code: `.card {
+  gap: 1.5rem;
+  border: 1px solid var(--grid);
 }
-
-export default function Page() {
-  return (
-    <Suspense fallback={<Skeleton count={12} />}>
-      <Products />
-    </Suspense>
-  );
+.card:hover {
+  border-color: #52a8ff;
 }`,
-      },
-      {
-        kind: "code", name: "package.json", lang: "json", icon: "json",
-        code: `{
+        },
+        {
+          kind: "code", name: "package.json", lang: "json", icon: "json",
+          code: `{
   "name": "my-site",
-  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build"
   }
 }`,
-      },
-      {
-        kind: "code", name: "lib/price.ts", lang: "ts", icon: "typescript",
-        code: `export const price = (cents: number) =>
-  (cents / 100).toLocaleString("en", {
-    style: "currency", currency: "USD",
-  });`,
-      },
+        },
+      ],
     ],
   },
   {
     theme: "dark",
-    label: "Vue, Svelte, Markdown",
-    blocks: [
-      {
-        kind: "code", name: "components/Counter.vue", lang: "vue", icon: "vue",
-        code: `<script setup lang="ts">
-import { computed, ref } from "vue";
-
-const props = defineProps<{ start: number }>();
-const count = ref(props.start);
-const double = computed(() => count.value * 2);
-</script>
-
-<template>
-  <button :class="{ active: count > 0 }" @click="count++">
-    {{ count }} and {{ double }}
-  </button>
-</template>
-
-<style scoped>
-.active { color: var(--blue); }
-</style>`,
-      },
-      {
-        kind: "code", name: "src/Counter.svelte", lang: "svelte", icon: "svelte",
-        code: `<script lang="ts">
-  let count = $state(0);
-</script>
-
-<button onclick={() => count++}>
-  Clicked {count} times
-</button>`,
-      },
-      {
-        kind: "code", name: "README.md", lang: "md", icon: "markdown",
-        code: `# My site
-
-Built with **Next.js**, see
-[the docs](https://nextjs.org).
-- \`pnpm dev\` starts it`,
-      },
-    ],
-  },
-  {
-    theme: "light",
-    label: "TypeScript, SQL, file tree",
-    blocks: [
-      {
-        kind: "code", name: "lib/checkout.ts", lang: "ts", icon: "typescript", removed: [8], added: [9, 10],
-        code: `import Stripe from "stripe";
-import { db } from "@/lib/db";
-
-const stripe = new Stripe(process.env.STRIPE_KEY!);
-
-// The price comes from the database, never from the browser.
-export async function createIntent(cart: Cart) {
+    label: "a diff, SQL, a file tree, Markdown",
+    columns: [
+      [
+        {
+          kind: "code", name: "lib/checkout.ts", lang: "ts", icon: "typescript", removed: [2], added: [3],
+          code: `export async function createIntent(cart: Cart) {
   const amount = cart.total;
-  const items = await db.products.find(cart.ids);
-  const amount = items.reduce((sum, i) => sum + i.price, 0);
+  const amount = await total(cart);
 
   return stripe.paymentIntents.create({
     amount,
     currency: "eur",
-    automatic_payment_methods: { enabled: true },
   });
 }`,
-      },
-      {
-        kind: "code", name: "db/best-sellers.sql", lang: "sql", icon: "database",
-        code: `select name, sum(quantity) as sold
+        },
+        {
+          kind: "code", name: "db/best-sellers.sql", lang: "sql", icon: "database",
+          code: `select name, sum(quantity) as sold
 from order_items
 where created_at > '2027-01-01'
 group by name
 order by sold desc;`,
-      },
-      {
-        kind: "tree",
-        code: `app
+        },
+      ],
+      [
+        {
+          kind: "tree",
+          code: `app
 ├── layout.tsx
 ├── page.tsx
 └── shop
-    └── page.tsx  # Suspense
+    └── page.tsx  # Next.js
 components
-└── pricing-card.tsx
+└── Counter.tsx
 lib
 ├── checkout.ts
-└── price.ts`,
-      },
+└── total.ts`,
+        },
+        {
+          kind: "code", name: "README.md", lang: "md", icon: "markdown",
+          code: `# My site
+
+Built with **Next.js**, see
+[the docs](https://nextjs.org).
+
+- \`pnpm dev\` starts it`,
+        },
+      ],
     ],
   },
+  { theme: "light", label: "React, Next.js, Vue, Svelte", columns: FRAMEWORKS },
 ];
 
 /* Each color's job, in the order the demo lights them. */
@@ -256,7 +229,7 @@ const pieces = (b: Block, theme: "dark" | "light"): Piece[][] => {
     });
   });
 };
-const scenes = SCENES.map((s) => ({ ...s, blocks: s.blocks.map((b) => ({ ...b, lines: pieces(b, s.theme) })) }));
+const scenes = SCENES.map((s) => ({ ...s, columns: s.columns.map((c) => c.map((b) => ({ ...b, lines: pieces(b, s.theme) }))) }));
 
 const video = process.argv.indexOf("--video");
 const scene = {
@@ -286,23 +259,23 @@ function setup(s: typeof scene) {
 
   /* alxpro.com's block at its reading size, K times larger: 13px on 24px lines, a 49px
      header with a 16px icon, 16px at its sides; the terminal's lines are 20px. */
-  const K = 1.6;
+  const K = 1.5;
   const TOP = 26;
   const TALL = 795;
   const GAP = 20;
-  const LEFT = { x: 26, w: 912 };
-  const RIGHT = { x: LEFT.x + LEFT.w + GAP, w: W - 2 * LEFT.x - LEFT.w - GAP };
+  const WIDE = (W - 2 * TOP - GAP) / 2;
   const mono = (px: number, style = "") => `${style}${px * K}px "Geist Mono"`;
 
-  const place = (shown: Shown) => {
-    const [main, upper, lower] = shown.blocks;
-    const natural = (49 + 40 + upper!.lines.length * 24 + 1) * K;
-    return [
-      { b: main!, ...LEFT, y: TOP, h: TALL },
-      { b: upper!, ...RIGHT, y: TOP, h: natural },
-      { b: lower!, ...RIGHT, y: TOP + natural + GAP, h: TALL - natural - GAP },
-    ];
-  };
+  const place = (shown: Shown) =>
+    shown.columns.flatMap(([upper, lower], i) => {
+      const at = { x: TOP + i * (WIDE + GAP), w: WIDE };
+      const lines = upper!.lines.length * 24;
+      const natural = (upper!.kind === "tree" ? 32 + lines + 2 : 49 + 40 + lines + 1) * K;
+      return [
+        { b: upper!, ...at, y: TOP, h: natural },
+        { b: lower!, ...at, y: TOP + natural + GAP, h: TALL - natural - GAP },
+      ];
+    });
 
   const icon = (g: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, color: string) => {
     g.save();
