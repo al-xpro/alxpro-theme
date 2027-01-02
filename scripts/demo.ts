@@ -237,8 +237,8 @@ const scene = {
   jobs: JOBS.map(([role, name, what]) => ({ color: dark.syntax[role], name, what })),
   /* The site's tokens around the code: page, block, hairline, ink, muted, and the lines it calls out. */
   looks: {
-    dark: { page: "#000000", block: "#000000", bare: "#000000", border: "#1E1E1E", ink: "#FFFFFF", muted: "#A0A0A0", marked: ["#0F3057", "#52A8FF"], added: ["#071209", "#62C073"], removed: ["#4F2226", "#FF6166"] },
-    light: { page: "#FAFAFA", block: "#FFFFFF", bare: "#FAFAFA", border: "#EAEAEA", ink: "#000000", muted: "#666666", marked: ["#E0EFFF", "#0068D6"], added: ["#ECF9EF", "#287A3A"], removed: ["#FEE4E4", "#CB2A2E"] },
+    dark: { page: "#000000", block: "#000000", border: "#1E1E1E", ink: "#FFFFFF", muted: "#A0A0A0", marked: ["#0F3057", "#52A8FF"], added: ["#071209", "#62C073"], removed: ["#4F2226", "#FF6166"] },
+    light: { page: "#FAFAFA", block: "#FFFFFF", border: "#EAEAEA", ink: "#000000", muted: "#666666", marked: ["#E0EFFF", "#0068D6"], added: ["#ECF9EF", "#287A3A"], removed: ["#FEE4E4", "#CB2A2E"] },
   },
 };
 
@@ -310,11 +310,9 @@ function setup(s: typeof scene) {
       g.roundRect(x, y, w, h, 10 * K);
       g.clip();
       if (!o.flat) {
-        g.fillStyle = terminal ? look.bare : look.block;
+        g.fillStyle = look.block;
         g.fillRect(x, y, w, h);
         if (head) {
-          g.fillStyle = look.block;
-          g.fillRect(x, y, w, head);
           g.fillStyle = look.border;
           g.fillRect(x, y + head - K, w, K);
           const mid = y + (head - K) / 2;
